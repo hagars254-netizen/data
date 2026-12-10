@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عقارات القاهرة والجيزة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"><i class="c n" style="--x:8%;--y:14%;--s:70px;--d:18s;--dl:-2s"></i><i class="g b" style="--x:86%;--y:10%;--s:56px;--d:22s;--dl:-8s"></i><i class="r b" style="--x:72%;--y:38%;--s:46px;--d:20s;--dl:-4s"></i><i class="t i" style="--x:16%;--y:46%;--s:52px;--d:24s;--dl:-11s"></i><i class="d n" style="--x:90%;--y:62%;--s:44px;--d:17s;--dl:-6s"></i><i class="c b" style="--x:30%;--y:78%;--s:60px;--d:21s;--dl:-9s"></i><i class="g n" style="--x:60%;--y:84%;--s:70px;--d:26s;--dl:-3s"></i><i class="pl" style="--x:46%;--y:6%;--s:40px;--d:19s;--dl:-12s"></i><i class="r n" style="--x:4%;--y:70%;--s:38px;--d:23s;--dl:-5s"></i><i class="t b" style="--x:78%;--y:86%;--s:40px;--d:18s;--dl:-14s"></i><i class="d b" style="--x:22%;--y:24%;--s:30px;--d:15s;--dl:-7s"></i><i class="c i" style="--x:52%;--y:56%;--s:34px;--d:25s;--dl:-1s"></i><i class="pl" style="--x:92%;--y:34%;--s:30px;--d:20s;--dl:-10s"></i><i class="g i" style="--x:38%;--y:38%;--s:44px;--d:28s;--dl:-13s"></i><svg class="hs" style="--x:12%;--y:60%;--d:19s;--dl:-6s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg><svg class="hs k" style="--x:80%;--y:20%;--d:23s;--dl:-2s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="12" r="3.5"/><path d="M11 12h10M17 12v3M20 12v2"/></svg><svg class="hs f" style="--x:66%;--y:68%;--d:21s;--dl:-9s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4v-4l6 4V6h3v15z"/></svg><svg class="hs" style="--x:36%;--y:90%;--d:25s;--dl:-4s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M8 8h2M8 12h2M8 16h2M3 21h18"/></svg></div>
+<header class="top">
+  <div class="brand" id="brand"></div>
+  <div class="actions">
+    <button id="reqBtn" class="btn ghost"></button>
+    <button id="infoBtn" class="btn ghost"></button>
+    <button id="langToggle" class="btn ghost"></button>
+    <button id="editToggle" class="btn ghost" aria-pressed="false"></button>
+  </div>
+</header>
+
+<nav id="crumbs" class="crumbs" aria-label="مسار التنقل"></nav>
+
+<main>
+  <button id="backBtn" class="backbtn" hidden></button>
+  <h1 id="title"></h1>
+  <p id="sub" class="sub"></p>
+  <section id="grid" class="grid"></section>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="dlgForm">
+    <h3 id="dlgTitle"></h3>
+    <div id="dlgFields"></div>
+    <div class="row">
+      <button value="ok" class="btn" id="dlgOk"></button>
+      <button value="cancel" class="btn ghost" id="dlgCancel" formnovalidate></button>
+    </div>
+  </form>
+</dialog>
+
+<script src="images.js"></script>
+<script src="images2.js"></script>
+<script src="info.js"></script>
+<script src="seed2.js"></script>
+<script src="guides2.js"></script>
+<script src="seed3.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
