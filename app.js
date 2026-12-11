@@ -98,9 +98,13 @@ Object.assign(T.ar, {
   reqStatus: 'الحالة', reqNotes: 'ملاحظات / الوحدات اللي لقيناها', reqFoundLbl: 'لقينا له', reqDone: 'تاريخ التنفيذ',
   reqNone: 'مفيش طلبات هنا. اضغط «إضافة طلب» وسجّل أول طلب.', reqNoMatch: 'مفيش طلبات مطابقة.',
   reqAge: n => n === 0 ? 'النهارده' : n === 1 ? 'من يوم' : n === 2 ? 'من يومين' : n <= 10 ? 'من ' + n + ' أيام' : 'من ' + n + ' يوم',
-  reqTotal: n => n + ' طلب', reqOpen: n => n + ' مفتوح', reqPlus: 'زيادة واحد', reqMinus: 'نقص واحد', reqCall: 'اتصال'
+  reqTotal: n => n + ' طلب', reqOpen: n => n + ' مفتوح', reqPlus: 'زيادة واحد', reqMinus: 'نقص واحد', reqCall: 'اتصال',
+  reqColItem: 'الطلب', reqColFound: 'وُجِد', reqColFoundCnt: 'كم عدد', reqColView: 'نزل معاينة', reqColViewCnt: 'كم مرة',
+  reqColDone: 'تم الانتهاء', reqColNotes: 'الملاحظات', reqColWith: 'مع مين الطلب',
+  reqYes: 'أه', reqNo: 'لا', reqCancelled: 'اتلغى', reqTimesN: n => n === 1 ? 'مرة' : n === 2 ? 'مرتين' : n + ' مرات'
 });
 Object.assign(T.ar, {
+  itemsN: n => n + ' إعلان', kidsN: n => n + ' مناطق', subBarL: 'المنطقة الفرعية', subAll: 'كل المناطق',
   srcL: 'المصدر', srcOwner: 'من المالك', srcBroker: 'بروكر', srcNone: 'غير محدد', srcAll: 'كل المصادر',
   sortL: 'ترتيب القائمة', sorts: { priceAsc: 'السعر: من الأرخص للأغلى', priceDesc: 'السعر: من الأغلى للأرخص', roomsAsc: 'عدد الغرف: من الأقل للأكثر', roomsDesc: 'عدد الغرف: من الأكثر للأقل', sizeAsc: 'المساحة: من الأصغر للأكبر', sizeDesc: 'المساحة: من الأكبر للأصغر' },
   noPrice: 'السعر غير مذكور',
@@ -111,6 +115,7 @@ Object.assign(T.ar, {
   addFactory: 'إضافة مصنع', newFactory: 'مصنع جديد', editFactory: 'تعديل المصنع', open: 'افتح'
 });
 Object.assign(T.zh, {
+  itemsN: n => n + ' 条房源', kidsN: n => n + ' 个区域', subBarL: '子区域', subAll: '全部区域',
   srcL: '来源', srcOwner: '房东直租', srcBroker: '中介', srcNone: '未指定', srcAll: '所有来源',
   sortL: '列表排序', sorts: { priceAsc: '价格：从低到高', priceDesc: '价格：从高到低', roomsAsc: '房间数：从少到多', roomsDesc: '房间数：从多到少', sizeAsc: '面积：从小到大', sizeDesc: '面积：从大到小' },
   noPrice: '未标明价格',
@@ -128,7 +133,10 @@ Object.assign(T.zh, {
   reqDeal: '类型', reqDealNone: '未指定', reqArea: '区域', reqBudget: '预算', reqDate: '提出日期', reqFound: '已找到数量',
   reqStatus: '状态', reqNotes: '备注 / 已找到的房源', reqFoundLbl: '已找到', reqDone: '完成日期',
   reqNone: '这里还没有需求。点击“添加需求”记录第一条。', reqNoMatch: '没有匹配的需求。',
-  reqAge: n => n === 0 ? '今天' : n + '天前', reqTotal: n => n + ' 条需求', reqOpen: n => n + ' 条未完成', reqPlus: '加一', reqMinus: '减一', reqCall: '拨打电话'
+  reqAge: n => n === 0 ? '今天' : n + '天前', reqTotal: n => n + ' 条需求', reqOpen: n => n + ' 条未完成', reqPlus: '加一', reqMinus: '减一', reqCall: '拨打电话',
+  reqColItem: '需求', reqColFound: '是否找到', reqColFoundCnt: '找到数量', reqColView: '是否带看', reqColViewCnt: '带看次数',
+  reqColDone: '是否完成', reqColNotes: '备注', reqColWith: '跟进人',
+  reqYes: '是', reqNo: '否', reqCancelled: '已取消', reqTimesN: n => n + ' 次'
 });
 let lang = (() => { try { return localStorage.getItem('lang') || 'ar'; } catch (e) { return 'ar'; } })();
 const t = () => T[lang];
@@ -381,8 +389,16 @@ function ask(title, fields, okText) {
         inp.id = 'f_' + f.name; lab.htmlFor = inp.id; wrap.appendChild(inp);
         get[f.name] = () => inp.value.trim();
       }
+      wrap.dataset.fname = f.name;
       box.appendChild(wrap);
     });
+    const syncVis = () => fields.forEach(f => {
+      if (!f.showWhen) return;
+      const w = box.querySelector('[data-fname="' + f.name + '"]');
+      if (w) w.hidden = !f.showWhen(get);
+    });
+    box.addEventListener('change', syncVis);
+    syncVis();
     $('dlgOk').textContent = okText || t().save; $('dlgCancel').textContent = t().cancel;
     const dlg = $('dlg');
     dlg.onclose = () => {
@@ -424,7 +440,7 @@ function render(push = true) {
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.title = lang === 'ar' ? 'عقارات القاهرة والجيزة' : '开罗与吉萨房产';
   document.body.classList.toggle('editing', state.editing);
-  $('brand').innerHTML = t().brand + '<span>.</span>';
+  $('brand').innerHTML = '<img class="brand-logo" src="logo-header.png" alt="华夏 Huá Xià"><span class="bname">' + t().brand + '<span>.</span></span>';
   $('langToggle').textContent = t().langBtn;
   $('editToggle').setAttribute('aria-pressed', state.editing);
   $('editToggle').textContent = state.editing ? t().endEdit : t().edit;
@@ -461,10 +477,73 @@ function render(push = true) {
   stepListings(gov, area, sub);
 }
 
+/* ====== مناطق فرعية جوه مناطق (التجمع الأول…) + أعداد من برا ====== */
+const GROUPS = {
+  'التجمع الأول': ['الياسمين والبنفسج والفرنفل', 'دار مصر القرنفل', 'المستثمرين الجنوبية'],
+  'التجمع الخامس': ['جنوب الأكاديمية', 'اللوتس', 'النرجس', 'الشويفات', 'بيت الوطن', 'الأندلس']
+};
+function ensureGroups() {
+  let ch = false;
+  const resetDone = (() => { try { return localStorage.getItem('patch_groups_v3'); } catch (e) { return '1'; } })();
+  data.governorates.forEach(g => g.areas.forEach(a => {
+    if (a.name.ar !== 'القاهرة الجديدة') return;
+    a.children = a.children || [];
+    Object.keys(GROUPS).forEach(pn => {
+      let p = a.children.find(c => c.name.ar === pn);
+      if (!p) { p = { id: uid(), name: nm(pn) }; a.children.push(p); ch = true; }
+      else if (!resetDone && p.parent !== undefined) { delete p.parent; ch = true; }
+    });
+    Object.entries(GROUPS).forEach(([pn, kids]) => {
+      const p = a.children.find(c => c.name.ar === pn); if (!p) return;
+      kids.forEach(k => {
+        let c = a.children.find(x => x.name.ar === k);
+        if (!c) { c = { id: uid(), name: nm(k), parent: p.id }; a.children.push(c); ch = true; }
+        else if ((!resetDone || c.parent === undefined) && c.parent !== p.id) { c.parent = p.id; ch = true; }
+      });
+    });
+    const t1 = a.children.find(c => c.name.ar === 'التجمع الأول');
+    if (t1) {
+      ['الياسمين والبنفسج', 'البنفسج والياسمين'].forEach(alt => {
+        const c = a.children.find(x => x.name.ar === alt);
+        if (c && (!resetDone || c.parent === undefined) && c.parent !== t1.id) { c.parent = t1.id; ch = true; }
+      });
+    }
+  }));
+  if (!resetDone) { try { localStorage.setItem('patch_groups_v3', '1'); } catch (e) {} }
+  if (ch) save();
+}
+const kidsOf = (area, sub) => (area.children || []).filter(c => c.parent === sub.id);
+const subIdsOf = (area, sub) => [sub.id, ...kidsOf(area, sub).map(c => c.id)];
+const propCount = pred => data.listings.filter(l => l.type !== 'factory' && pred(l)).length;
+const itemsTxt = n => n ? t().itemsN(n) : '';
+const joinSmall = (...a) => a.filter(Boolean).join(' · ');
+const subFilt = { sub: '', owner: null };                                   // اختيار المنطقة الفرعية من الشريط
+function curArea() { const g = data.governorates.find(x => x.id === state.gov); return g && g.areas.find(a => a.id === state.area); }
+function curGroup() { const a = curArea(); const sb = a && (a.children || []).find(c => c.id === state.sub); return sb && kidsOf(a, sb).length ? { area: a, sub: sb } : null; }
+function subBar(grp, filt) {
+  const { area, sub } = grp, kids = kidsOf(area, sub);
+  if (subFilt.owner !== sub.id) { subFilt.sub = ''; subFilt.owner = sub.id; }
+  const f = filt || (() => true);
+  const cnt = ids => propCount(l => ids.includes(l.sub) && f(l));
+  const bar = document.createElement('div'); bar.className = 'sbar';
+  const lab = document.createElement('span'); lab.className = 'sblab'; lab.textContent = t().subBarL; bar.appendChild(lab);
+  const chips = document.createElement('div'); chips.className = 'sbchips'; bar.appendChild(chips);
+  const mk = (id, txt, n) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pchip' + (subFilt.sub === id ? ' on' : '') + (n ? '' : ' zero');
+    b.innerHTML = '<span></span><b>' + n + '</b>'; b.firstChild.textContent = txt;
+    b.onclick = () => { subFilt.sub = id; render(); }; chips.appendChild(b);
+  };
+  mk('', t().subAll + ' (' + L(sub.name) + ')', cnt(subIdsOf(area, sub)));
+  const own = cnt([sub.id]); if (own) mk(sub.id, L(sub.name), own);                 // إعلانات التجمع نفسه (من غير منطقة فرعية)
+  kids.map(c => [c, cnt([c.id])]).sort((x, y) => y[1] - x[1]).forEach(([c, n]) => mk(c.id, L(c.name), n));
+  return bar;
+}
+const chosenKid = grp => grp && subFilt.sub && [grp.sub, ...kidsOf(grp.area, grp.sub)].find(c => c.id === subFilt.sub);
+
 function stepGovs() {
   heading(t().pickGov, t().pickGovSub);
   data.governorates.forEach(g => grid.appendChild(card(L(g.name), () => { state.gov = g.id; render(); },
-    { big: true, small: t().areasCount(g.areas.length), tools: editTools(g, data.governorates) })));
+    { big: true, small: joinSmall(t().areasCount(g.areas.length), itemsTxt(propCount(l => l.gov === g.id))), tools: editTools(g, data.governorates) })));
   const rz = (data.zones || []).find(z => z.kind === 'realestate');
   if (rz) {
     const b2 = document.createElement('button'); b2.className = 'zbanner re';
@@ -481,7 +560,7 @@ function stepGovs() {
 function stepAreas(gov) {
   heading(L(gov.name), t().pickArea);
   gov.areas.forEach(a => grid.appendChild(card(L(a.name), () => { state.area = a.id; render(); },
-    { small: a.children && a.children.length ? t().subCount(a.children.length) : '', tools: editTools(a, gov.areas) })));
+    { small: joinSmall(a.children && a.children.length ? t().subCount(a.children.filter(c => !c.parent).length) : '', itemsTxt(propCount(l => l.area === a.id))), tools: editTools(a, gov.areas) })));
   grid.appendChild(addCard(t().addArea, async () => {
     const r = await ask(t().newArea(L(gov.name)), nameFields());
     if (hasName(r)) { gov.areas.push({ id: uid(), name: { ar: r.ar, zh: r.zh }, children: [] }); save(); render(); }
@@ -489,9 +568,12 @@ function stepAreas(gov) {
 }
 function stepSubAreas(area) {
   heading(L(area.name), t().pickSub);
-  area.children.forEach(c => grid.appendChild(card(L(c.name), () => { state.sub = c.id; render(); },
-    { tools: editTools(c, area.children) })));
-  grid.appendChild(card(t().all(L(area.name)), () => { state.skipSub = true; render(); }));
+  area.children.filter(c => !c.parent).forEach(c => {
+    const kn = kidsOf(area, c).length;
+    grid.appendChild(card(L(c.name), () => { state.sub = c.id; render(); },
+      { small: joinSmall(kn ? t().kidsN(kn) : '', itemsTxt(propCount(l => subIdsOf(area, c).includes(l.sub)))), tools: editTools(c, area.children) }));
+  });
+  grid.appendChild(card(t().all(L(area.name)), () => { state.skipSub = true; render(); }, { small: itemsTxt(propCount(l => l.area === area.id)) }));
   grid.appendChild(addCard(t().addSub, async () => {
     const r = await ask(t().newSub, nameFields());
     if (hasName(r)) { area.children.push({ id: uid(), name: { ar: r.ar, zh: r.zh } }); save(); render(); }
@@ -504,19 +586,25 @@ const ICONS = {
 };
 function stepDeal(area) {
   const sb = (area.children || []).find(c => c.id === state.sub);
-  heading(t().whatLooking(L(sb ? sb.name : area.name)), t().pickDeal);
+  const grp = curGroup(); if (grp) subBar(grp);              // يحدد owner/الفلتر
+  const kid = chosenKid(grp);
+  heading(t().whatLooking(L(kid ? kid.name : sb ? sb.name : area.name)), t().pickDeal);
   grid.className = 'deals';
+  if (grp) grid.appendChild(subBar(grp));
+  const okSubDeal = l => sb ? (grp ? (kid ? l.sub === kid.id : subIdsOf(area, sb).includes(l.sub)) : l.sub === sb.id) : (state.skipSub || !l.sub);
   Object.keys(t().deals).forEach(k => {
+    const n = propCount(l => l.gov === state.gov && l.area === area.id && okSubDeal(l) && l.deal === k);
     const b = document.createElement('button'); b.className = 'deal deal-' + k;
     b.innerHTML = `<span class="ico">${ICONS[k]}</span><span class="word"></span><span class="note"></span><span class="go"></span>`;
     b.querySelector('.word').textContent = t().deals[k];
-    b.querySelector('.note').textContent = t().dealNote[k];
+    b.querySelector('.note').textContent = t().itemsN(n) + ' · ' + t().dealNote[k];
     b.querySelector('.go').textContent = t().go;
     b.onclick = () => { state.deal = k; render(); };
     grid.appendChild(b);
   });
-  const nameAr = sb ? sb.name.ar : area.name.ar;
-  const gzs = (data.zones || []).filter(z => z.forSub === nameAr || (Array.isArray(z.alsoFor) && z.alsoFor.includes(nameAr)))
+  const nameAr = kid ? kid.name.ar : sb ? sb.name.ar : area.name.ar;
+  const names = [nameAr, ...(kid && sb ? [sb.name.ar] : [])];
+  const gzs = (data.zones || []).filter(z => names.includes(z.forSub) || (Array.isArray(z.alsoFor) && z.alsoFor.some(n => names.includes(n))))
     .sort((a, b) => (b.forSub === nameAr ? 1 : 0) - (a.forSub === nameAr ? 1 : 0));
   gzs.forEach(gz => {
     const bn = document.createElement('button'); bn.className = 'zbanner';
@@ -529,7 +617,16 @@ function stepDeal(area) {
 }
 function stepType() {
   heading(t().pickType, t().deals[state.deal]);
-  Object.entries(t().types).filter(([k]) => k !== 'factory').forEach(([k, v]) => grid.appendChild(card(v, () => { state.type = k; render(); }, { big: true })));
+  const grp = curGroup(); if (grp) grid.appendChild(subBar(grp, l => l.deal === state.deal));
+  const gov = data.governorates.find(g => g.id === state.gov);
+  const area = gov && gov.areas.find(a => a.id === state.area);
+  const sub = area && (area.children || []).find(c => c.id === state.sub);
+  const kid = chosenKid(grp);
+  const okSub = l => sub ? (grp ? (kid ? l.sub === kid.id : subIdsOf(area, sub).includes(l.sub)) : l.sub === sub.id) : (state.skipSub || !l.sub);
+  Object.entries(t().types).filter(([k]) => k !== 'factory').forEach(([k, v]) => {
+    const n = gov && area ? data.listings.filter(l => l.gov === gov.id && l.area === area.id && okSub(l) && l.deal === state.deal && l.type === k).length : 0;
+    grid.appendChild(card(v, () => { state.type = k; render(); }, { big: true, small: t().itemsN(n) }));
+  });
 }
 /* ====== العقارات: القائمة + التفاصيل + السلايدر ====== */
 const S = p => (window.IMG && window.IMG[p]) || p;
@@ -627,16 +724,21 @@ function listingCard(l) {
 }
 
 function stepListings(gov, area, sub) {
-  heading(t().listTitle(t().types[state.type], t().deals[state.deal]), pathNames(gov, area, sub));
+  const grp = sub && kidsOf(area, sub).length ? { area, sub } : null;
+  if (grp) subBar(grp);
+  const kid = chosenKid(grp);
+  heading(t().listTitle(t().types[state.type], t().deals[state.deal]), pathNames(gov, area, kid || sub));
   grid.className = 'lgrid';
+  if (grp) grid.appendChild(subBar(grp, l => l.deal === state.deal && l.type === state.type));
+  const okSub = l => sub ? (grp ? (kid ? l.sub === kid.id : subIdsOf(area, sub).includes(l.sub)) : l.sub === sub.id) : (state.skipSub || !l.sub);
   const mine = data.listings.filter(l => l.gov === gov.id && l.area === area.id
-    && (sub ? l.sub === sub.id : (state.skipSub || !l.sub)) && l.deal === state.deal && l.type === state.type);
+    && okSub(l) && l.deal === state.deal && l.type === state.type);
   if (!mine.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = t().empty; grid.appendChild(e); }
   grid.appendChild(listBar());
   const shownL = sortedList(mine);
   if (mine.length && !shownL.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = t().empty; grid.appendChild(e); }
   shownL.forEach(l => grid.appendChild(listingCard(l)));
-  grid.appendChild(addCard(t().addListing, () => editListing(null, { gov, area, sub })));
+  grid.appendChild(addCard(t().addListing, () => editListing(null, { gov, area, sub: kid || sub })));
 }
 
 
@@ -650,7 +752,9 @@ function stepHome() {
   grid.className = 'home';
   [['prop', t().secProp, t().secPropS], ['fact', t().secFact, t().secFactS]].forEach(([k, name, note]) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'sec sec-' + k;
-    b.innerHTML = `<span class="art">${SECART[k]}</span><span class="word"></span><span class="note"></span><span class="go"></span>`;
+    b.innerHTML = `<span class="art">${SECART[k]}</span><span class="cnt"></span><span class="word"></span><span class="note"></span><span class="go"></span>`;
+    const total = k === 'prop' ? propCount(() => true) : data.listings.filter(l => l.type === 'factory').length;
+    b.querySelector('.cnt').textContent = k === 'fact' ? t().factN(total) : t().itemsN(total);
     b.querySelector('.word').textContent = name; b.querySelector('.note').textContent = note; b.querySelector('.go').textContent = t().go;
     b.onclick = () => { state.mode = k; render(); window.scrollTo(0, 0); };
     grid.appendChild(b);
@@ -685,9 +789,10 @@ function stepFDeal(z) {
   heading(t().whatLooking(L(z.name)), t().pickDeal);
   grid.className = 'deals';
   Object.keys(t().deals).forEach(k => {
+    const n = data.listings.filter(l => l.type === 'factory' && l.zone === z.id && l.deal === k).length;
     const b = document.createElement('button'); b.className = 'deal deal-' + k;
     b.innerHTML = `<span class="ico">${ICONS[k]}</span><span class="word"></span><span class="note"></span><span class="go"></span>`;
-    b.querySelector('.word').textContent = t().deals[k]; b.querySelector('.note').textContent = t().factDealNote[k]; b.querySelector('.go').textContent = t().go;
+    b.querySelector('.word').textContent = t().deals[k]; b.querySelector('.note').textContent = t().factN(n) + ' · ' + t().factDealNote[k]; b.querySelector('.go').textContent = t().go;
     b.onclick = () => { state.deal = k; render(); };
     grid.appendChild(b);
   });
@@ -1019,24 +1124,123 @@ const reqF = { st: '', q: '' };
 const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const fmtDate = ds => { if (!ds) return ''; const d = new Date(ds + 'T00:00:00'); return isNaN(d) ? ds : d.toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'zh-CN', { year: 'numeric', month: 'short', day: 'numeric' }); };
 const daysSince = ds => { const d = new Date(ds + 'T00:00:00'); if (isNaN(d)) return null; const n = new Date(); n.setHours(0, 0, 0, 0); return Math.max(0, Math.round((n - d) / 864e5)); };
+const reqFoundYes = r => r && (r.foundYes != null ? !!r.foundYes : (r.found || 0) > 0);
+const reqViewYes = r => r && (r.viewYes != null ? !!r.viewYes : (r.viewings || 0) > 0);
+const reqDoneVal = r => !r ? 'no' : r.status === 'done' ? 'yes' : r.status === 'cancel' ? 'cancel' : 'no';
+function askReqTable(r) {
+  return new Promise(res => {
+    const T_ = t();
+    $('dlgTitle').textContent = r ? T_.reqEdit : T_.reqNew;
+    const box = $('dlgFields'); box.innerHTML = ''; box.className = 'rtable-dlg';
+    let fYes = reqFoundYes(r), vYes = reqViewYes(r), dVal = reqDoneVal(r);
+    box.innerHTML = `
+      <div class="rtable">
+        <div class="rrow">
+          <div class="rk">${esc(T_.reqColItem)}</div>
+          <div class="rv"><textarea id="rq_what" rows="3" dir="auto" placeholder="${esc(T_.reqWhatPh)}"></textarea></div>
+        </div>
+        <div class="rrow">
+          <div class="rk">${esc(T_.reqColFound)}</div>
+          <div class="rv rctrl">
+            <div class="rpills">
+              <button type="button" class="rpill ${fYes ? 'on yes' : ''}" data-fy="yes">${esc(T_.reqYes)}</button>
+              <button type="button" class="rpill ${!fYes ? 'on no' : ''}" data-fy="no">${esc(T_.reqNo)}</button>
+            </div>
+            <div class="rcnt-inp" id="rq_fcnt_wrap" ${fYes ? '' : 'hidden'}>
+              <span>${esc(T_.reqColFoundCnt)}:</span>
+              <input id="rq_found" type="number" min="1" dir="ltr">
+            </div>
+          </div>
+        </div>
+        <div class="rrow">
+          <div class="rk">${esc(T_.reqColView)}</div>
+          <div class="rv rctrl">
+            <div class="rpills">
+              <button type="button" class="rpill ${vYes ? 'on yes' : ''}" data-vy="yes">${esc(T_.reqYes)}</button>
+              <button type="button" class="rpill ${!vYes ? 'on no' : ''}" data-vy="no">${esc(T_.reqNo)}</button>
+            </div>
+            <div class="rcnt-inp" id="rq_vcnt_wrap" ${vYes ? '' : 'hidden'}>
+              <span>${esc(T_.reqColViewCnt)}:</span>
+              <input id="rq_viewings" type="number" min="1" dir="ltr">
+            </div>
+          </div>
+        </div>
+        <div class="rrow">
+          <div class="rk">${esc(T_.reqColDone)}</div>
+          <div class="rv rctrl">
+            <div class="rpills">
+              <button type="button" class="rpill ${dVal === 'yes' ? 'on yes' : ''}" data-ds="yes">${esc(T_.reqYes)}</button>
+              <button type="button" class="rpill ${dVal === 'no' ? 'on no' : ''}" data-ds="no">${esc(T_.reqNo)}</button>
+              <button type="button" class="rpill ${dVal === 'cancel' ? 'on cancel' : ''}" data-ds="cancel">${esc(T_.reqCancelled)}</button>
+            </div>
+          </div>
+        </div>
+        <div class="rrow">
+          <div class="rk">${esc(T_.reqColNotes)}</div>
+          <div class="rv"><textarea id="rq_notes" rows="2" dir="auto"></textarea></div>
+        </div>
+        <div class="rrow">
+          <div class="rk">${esc(T_.reqColWith)}</div>
+          <div class="rv rwith-inp">
+            <input id="rq_who" type="text" dir="auto" placeholder="${esc(T_.reqColWith)}">
+            <input id="rq_phone" type="text" dir="ltr" placeholder="${esc(T_.reqPhone)}">
+          </div>
+        </div>
+      </div>`;
+    $('rq_what').value = r ? (r.what || '') : '';
+    $('rq_found').value = r && r.found ? r.found : 1;
+    $('rq_viewings').value = r && r.viewings ? r.viewings : 1;
+    $('rq_notes').value = r ? (r.notes || '') : '';
+    $('rq_who').value = r ? (r.who || '') : '';
+    $('rq_phone').value = r ? (r.phone || '') : '';
+
+    box.querySelectorAll('[data-fy]').forEach(b => b.onclick = () => {
+      fYes = b.dataset.fy === 'yes';
+      box.querySelectorAll('[data-fy]').forEach(x => x.className = 'rpill' + (x.dataset.fy === (fYes ? 'yes' : 'no') ? (' on ' + (fYes ? 'yes' : 'no')) : ''));
+      $('rq_fcnt_wrap').hidden = !fYes;
+    });
+    box.querySelectorAll('[data-vy]').forEach(b => b.onclick = () => {
+      vYes = b.dataset.vy === 'yes';
+      box.querySelectorAll('[data-vy]').forEach(x => x.className = 'rpill' + (x.dataset.vy === (vYes ? 'yes' : 'no') ? (' on ' + (vYes ? 'yes' : 'no')) : ''));
+      $('rq_vcnt_wrap').hidden = !vYes;
+    });
+    box.querySelectorAll('[data-ds]').forEach(b => b.onclick = () => {
+      dVal = b.dataset.ds;
+      box.querySelectorAll('[data-ds]').forEach(x => x.className = 'rpill' + (x.dataset.ds === dVal ? (' on ' + dVal) : ''));
+    });
+
+    $('dlgOk').textContent = T_.save; $('dlgCancel').textContent = T_.cancel;
+    const dlg = $('dlg');
+    dlg.onclose = () => {
+      if (dlg.returnValue !== 'ok') return res(null);
+      res({
+        what: $('rq_what').value.trim(),
+        foundYes: fYes,
+        found: fYes ? Math.max(1, parseInt($('rq_found').value, 10) || 1) : 0,
+        viewYes: vYes,
+        viewings: vYes ? Math.max(1, parseInt($('rq_viewings').value, 10) || 1) : 0,
+        doneState: dVal,
+        notes: $('rq_notes').value.trim(),
+        who: $('rq_who').value.trim(),
+        phone: $('rq_phone').value.trim()
+      });
+    };
+    dlg.showModal();
+  });
+}
 async function editReq(r) {
   if (!(await requireAuth())) return;
-  const T_ = t();
-  const o = await ask(r ? T_.reqEdit : T_.reqNew, [
-    { name: 'what', label: T_.reqWhat, value: r ? r.what : '', textarea: true, rows: 3, dir: 'auto' },
-    { name: 'who', label: T_.reqWho, value: r ? r.who : '', half: true, dir: 'auto' },
-    { name: 'phone', label: T_.reqPhone, value: r ? r.phone : '', half: true, dir: 'ltr' },
-    { name: 'deal', label: T_.reqDeal, value: r ? r.deal : '', type: 'select', half: true, options: [['', T_.reqDealNone], ['rent', T_.deals.rent], ['sale', T_.deals.sale]] },
-    { name: 'area', label: T_.reqArea, value: r ? r.area : '', half: true, dir: 'auto' },
-    { name: 'budget', label: T_.reqBudget, value: r ? r.budget : '', half: true, dir: 'auto' },
-    { name: 'date', label: T_.reqDate, value: r ? r.date : todayStr(), type: 'date', half: true, dir: 'ltr' },
-    { name: 'found', label: T_.reqFound, value: r ? r.found : 0, type: 'number', half: true, dir: 'ltr' },
-    { name: 'status', label: T_.reqStatus, value: r ? r.status : 'new', type: 'select', half: true, options: REQ_ST.map(k => [k, T_.reqSt[k]]) },
-    { name: 'notes', label: T_.reqNotes, value: r ? r.notes : '', textarea: true, rows: 3, dir: 'auto' }
-  ]);
+  const o = await askReqTable(r);
   if (!o || !o.what) return;
-  const rec = { what: o.what, who: o.who, phone: o.phone, deal: o.deal, area: o.area, budget: o.budget, date: o.date || todayStr(),
-    found: Math.max(0, parseInt(o.found, 10) || 0), status: o.status, notes: o.notes };
+  const status = o.doneState === 'yes' ? 'done' : o.doneState === 'cancel' ? 'cancel' : (o.foundYes ? 'search' : 'new');
+  const rec = {
+    what: o.what, who: o.who, phone: o.phone,
+    deal: r ? (r.deal || '') : '', area: r ? (r.area || '') : '', budget: r ? (r.budget || '') : '',
+    date: (r && r.date) || todayStr(),
+    foundYes: o.foundYes, found: o.found,
+    viewYes: o.viewYes, viewings: o.viewings,
+    status, notes: o.notes
+  };
   data.requests = data.requests || [];
   if (r) { if (rec.status === 'done' && r.status !== 'done') rec.doneDate = todayStr(); else if (rec.status !== 'done') rec.doneDate = ''; else rec.doneDate = r.doneDate; Object.assign(r, rec); }
   else { if (rec.status === 'done') rec.doneDate = todayStr(); data.requests.unshift({ id: uid(), ...rec }); }
@@ -1056,37 +1260,113 @@ function stepRequests() {
   const chips = document.createElement('div'); chips.className = 'pcats';
   const box = document.createElement('div'); box.className = 'rlist';
   const draw = () => {
+    const T_ = t();
     chips.innerHTML = '';
-    [['', t().reqAll, list.length], ...REQ_ST.map(k => [k, t().reqSt[k], list.filter(r => r.status === k).length])].forEach(([k, txt, n]) => {
+    const fTabs = [
+      ['', T_.reqAll, list.length],
+      ['open', T_.reqNo + ' (' + open + ')', open],
+      ['done', T_.reqYes, list.filter(r => r.status === 'done').length],
+      ['cancel', T_.reqCancelled, list.filter(r => r.status === 'cancel').length]
+    ];
+    fTabs.forEach(([k, txt, n]) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'pchip' + (reqF.st === k ? ' on' : ''); b.innerHTML = '<span></span><b>' + n + '</b>'; b.firstChild.textContent = txt;
       b.onclick = () => { reqF.st = k; draw(); }; chips.appendChild(b);
     });
     const q = reqF.q.trim().toLowerCase();
     const rank = r => (r.status === 'new' ? 0 : r.status === 'search' ? 1 : r.status === 'done' ? 2 : 3);
-    const shown = list.filter(r => (!reqF.st || r.status === reqF.st) && (!q || JSON.stringify(r).toLowerCase().includes(q)))
-      .sort((a, b) => rank(a) - rank(b) || String(b.date || '').localeCompare(String(a.date || '')));
+    const shown = list.filter(r => {
+      const stOk = !reqF.st ? true : reqF.st === 'open' ? (r.status === 'new' || r.status === 'search') : r.status === reqF.st;
+      return stOk && (!q || JSON.stringify(r).toLowerCase().includes(q));
+    }).sort((a, b) => rank(a) - rank(b) || String(b.date || '').localeCompare(String(a.date || '')));
     box.innerHTML = '';
-    if (!shown.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = list.length ? t().reqNoMatch : t().reqNone; box.appendChild(e); }
+    if (!shown.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = list.length ? T_.reqNoMatch : T_.reqNone; box.appendChild(e); }
     shown.forEach(r => {
-      const a = document.createElement('article'); a.className = 'rcard st-' + r.status;
+      const fYes = reqFoundYes(r), vYes = reqViewYes(r), dVal = reqDoneVal(r);
+      const a = document.createElement('article'); a.className = 'rcard rsheet st-' + r.status;
       const age = (r.status === 'new' || r.status === 'search') && r.date ? daysSince(r.date) : null;
-      const meta = [r.deal ? ['', t().deals[r.deal]] : null, r.area ? ['', r.area] : null, r.budget ? ['', r.budget] : null,
-        r.who ? ['', r.who] : null].filter(Boolean).map(([, v]) => `<span class="rchip">${esc(v)}</span>`).join('') +
-        (r.phone ? `<a class="rchip tel" href="tel:${esc(r.phone)}" dir="ltr">${esc(r.phone)}</a>` : '');
-      a.innerHTML = `<div class="rtop"><h3>${esc(r.what)}</h3><span class="rstat"></span></div>
-        <div class="rmeta">${meta}</div>
-        <div class="rdates"><span>${esc(t().reqDate)}: <b>${esc(fmtDate(r.date))}</b></span>${age != null ? `<span class="rage">${esc(t().reqAge(age))}</span>` : ''}${r.status === 'done' && r.doneDate ? `<span>${esc(t().reqDone)}: <b>${esc(fmtDate(r.doneDate))}</b></span>` : ''}</div>
-        <div class="rfound"><span>${esc(t().reqFoundLbl)}</span><button type="button" data-a="m" aria-label="${esc(t().reqMinus)}">−</button><b>${r.found || 0}</b><button type="button" data-a="p" aria-label="${esc(t().reqPlus)}">+</button></div>
-        ${r.notes ? `<p class="rnotes">${esc(r.notes)}</p>` : ''}
-        <div class="ract"><select aria-label="${esc(t().reqStatus)}"></select><button type="button" class="btn ghost dark" data-a="e">${esc(t().editBtn)}</button><button type="button" class="btn danger" data-a="d">${esc(t().del)}</button></div>`;
-      a.querySelector('.rstat').textContent = t().reqSt[r.status] || '';
-      const sel = a.querySelector('select');
-      REQ_ST.forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = t().reqSt[k]; if (k === r.status) o.selected = true; sel.appendChild(o); });
-      sel.onchange = async () => { if (!(await requireAuth())) { render(); return; } r.status = sel.value; r.doneDate = sel.value === 'done' ? todayStr() : ''; save(); render(); };
-      a.querySelector('[data-a="p"]').onclick = async () => { if (!(await requireAuth())) return; r.found = (r.found || 0) + 1; save(); render(); };
-      a.querySelector('[data-a="m"]').onclick = async () => { if (!(await requireAuth())) return; r.found = Math.max(0, (r.found || 0) - 1); save(); render(); };
+      const tags = [r.deal ? T_.deals[r.deal] : '', r.area || '', r.budget || ''].filter(Boolean).map(v => `<span class="rchip">${esc(v)}</span>`).join('');
+      a.innerHTML = `
+        <div class="rtable">
+          <div class="rrow rrow-main">
+            <div class="rk">${esc(T_.reqColItem)}</div>
+            <div class="rv">
+              <div class="rwhat">${esc(r.what)}</div>
+              ${tags ? `<div class="rmeta">${tags}</div>` : ''}
+              <div class="rdates"><span>${esc(fmtDate(r.date))}</span>${age != null ? `<span class="rage">${esc(T_.reqAge(age))}</span>` : ''}${r.status === 'done' && r.doneDate ? `<span>${esc(T_.reqDone)}: <b>${esc(fmtDate(r.doneDate))}</b></span>` : ''}</div>
+            </div>
+          </div>
+          <div class="rrow">
+            <div class="rk">${esc(T_.reqColFound)}</div>
+            <div class="rv rctrl">
+              <div class="rpills">
+                <button type="button" class="rpill ${fYes ? 'on yes' : ''}" data-fy="yes">${esc(T_.reqYes)}</button>
+                <button type="button" class="rpill ${!fYes ? 'on no' : ''}" data-fy="no">${esc(T_.reqNo)}</button>
+              </div>
+              ${fYes ? `<div class="rcnt"><span class="rcnt-lbl">${esc(T_.reqColFoundCnt)}:</span><button type="button" data-a="fm" aria-label="${esc(T_.reqMinus)}">−</button><b>${r.found || 1}</b><button type="button" data-a="fp" aria-label="${esc(T_.reqPlus)}">+</button></div>` : ''}
+            </div>
+          </div>
+          <div class="rrow">
+            <div class="rk">${esc(T_.reqColView)}</div>
+            <div class="rv rctrl">
+              <div class="rpills">
+                <button type="button" class="rpill ${vYes ? 'on yes' : ''}" data-vy="yes">${esc(T_.reqYes)}</button>
+                <button type="button" class="rpill ${!vYes ? 'on no' : ''}" data-vy="no">${esc(T_.reqNo)}</button>
+              </div>
+              ${vYes ? `<div class="rcnt"><span class="rcnt-lbl">${esc(T_.reqColViewCnt)}:</span><button type="button" data-a="vm" aria-label="${esc(T_.reqMinus)}">−</button><b>${r.viewings || 1}</b><button type="button" data-a="vp" aria-label="${esc(T_.reqPlus)}">+</button></div>` : ''}
+            </div>
+          </div>
+          <div class="rrow">
+            <div class="rk">${esc(T_.reqColDone)}</div>
+            <div class="rv rctrl">
+              <div class="rpills">
+                <button type="button" class="rpill ${dVal === 'yes' ? 'on yes' : ''}" data-ds="yes">${esc(T_.reqYes)}</button>
+                <button type="button" class="rpill ${dVal === 'no' ? 'on no' : ''}" data-ds="no">${esc(T_.reqNo)}</button>
+                <button type="button" class="rpill ${dVal === 'cancel' ? 'on cancel' : ''}" data-ds="cancel">${esc(T_.reqCancelled)}</button>
+              </div>
+            </div>
+          </div>
+          <div class="rrow">
+            <div class="rk">${esc(T_.reqColNotes)}</div>
+            <div class="rv">${r.notes ? `<div class="rnotes-txt">${esc(r.notes)}</div>` : `<span class="rmuted">—</span>`}</div>
+          </div>
+          <div class="rrow">
+            <div class="rk">${esc(T_.reqColWith)}</div>
+            <div class="rv rwith">
+              ${r.who ? `<b>${esc(r.who)}</b>` : `<span class="rmuted">—</span>`}
+              ${r.phone ? `<a class="rchip tel" href="tel:${esc(r.phone)}" dir="ltr">${esc(r.phone)}</a>` : ''}
+            </div>
+          </div>
+        </div>
+        <div class="ract"><button type="button" class="btn ghost dark" data-a="e">${esc(T_.editBtn)}</button><button type="button" class="btn danger" data-a="d">${esc(T_.del)}</button></div>`;
+      a.querySelectorAll('[data-fy]').forEach(btn => btn.onclick = async () => {
+        if (!(await requireAuth())) return;
+        r.foundYes = btn.dataset.fy === 'yes';
+        r.found = r.foundYes ? Math.max(1, r.found || 1) : 0;
+        if (r.status === 'new' && r.foundYes) r.status = 'search';
+        if (r.status === 'search' && !r.foundYes) r.status = 'new';
+        save(); render();
+      });
+      a.querySelectorAll('[data-vy]').forEach(btn => btn.onclick = async () => {
+        if (!(await requireAuth())) return;
+        r.viewYes = btn.dataset.vy === 'yes';
+        r.viewings = r.viewYes ? Math.max(1, r.viewings || 1) : 0;
+        save(); render();
+      });
+      a.querySelectorAll('[data-ds]').forEach(btn => btn.onclick = async () => {
+        if (!(await requireAuth())) return;
+        const v = btn.dataset.ds;
+        r.status = v === 'yes' ? 'done' : v === 'cancel' ? 'cancel' : (reqFoundYes(r) ? 'search' : 'new');
+        r.doneDate = r.status === 'done' ? todayStr() : '';
+        save(); render();
+      });
+      const fp = a.querySelector('[data-a="fp"]'), fm = a.querySelector('[data-a="fm"]');
+      if (fp) fp.onclick = async () => { if (!(await requireAuth())) return; r.found = (r.found || 0) + 1; r.foundYes = true; save(); render(); };
+      if (fm) fm.onclick = async () => { if (!(await requireAuth())) return; r.found = Math.max(1, (r.found || 1) - 1); save(); render(); };
+      const vp = a.querySelector('[data-a="vp"]'), vm = a.querySelector('[data-a="vm"]');
+      if (vp) vp.onclick = async () => { if (!(await requireAuth())) return; r.viewings = (r.viewings || 0) + 1; r.viewYes = true; save(); render(); };
+      if (vm) vm.onclick = async () => { if (!(await requireAuth())) return; r.viewings = Math.max(1, (r.viewings || 1) - 1); save(); render(); };
       a.querySelector('[data-a="e"]').onclick = () => editReq(r);
-      a.querySelector('[data-a="d"]').onclick = async () => { if (!(await requireAuth())) return; if (confirm(t().confirmDel)) { list.splice(list.indexOf(r), 1); save(); render(); } };
+      a.querySelector('[data-a="d"]').onclick = async () => { if (!(await requireAuth())) return; if (confirm(T_.confirmDel)) { list.splice(list.indexOf(r), 1); save(); render(); } };
       box.appendChild(a);
     });
   };
@@ -1172,13 +1452,22 @@ const buildZone = z => ({
   } catch (e) {}
 })();
 
-/* مرة واحدة: ربط دليل دار مصر القرنفل بالتجمع الخامس وما حوله */
+/* مرة واحدة: إبقاء دليل دار مصر القرنفل في مكانه فقط وإزالة تكراره */
 (function zonesPatch8() {
   try {
-    if (!Array.isArray(data.zones) || !window.ZONES_DARMISR || localStorage.getItem('patch_darmisr2')) return;
-    localStorage.setItem('patch_darmisr2', '1');
-    const d = ZONES_DARMISR[0], z = data.zones.find(x => x.forSub === d.forSub || x.name.ar === d.n[0]);
-    if (z && !Array.isArray(z.alsoFor)) { z.alsoFor = d.alsoFor.slice(); save(); }
+    if (!Array.isArray(data.zones) || localStorage.getItem('patch_darmisr_only1')) return;
+    localStorage.setItem('patch_darmisr_only1', '1');
+    let seen = false, ch = false;
+    data.zones = data.zones.filter(z => {
+      const isDar = z && (z.forSub === 'دار مصر القرنفل' || (z.name && z.name.ar === 'دليل دار مصر القرنفل'));
+      if (!isDar) return true;
+      if (seen) { ch = true; return false; }
+      seen = true;
+      if (z.alsoFor) { delete z.alsoFor; ch = true; }
+      if (z.forSub !== 'دار مصر القرنفل') { z.forSub = 'دار مصر القرنفل'; ch = true; }
+      return true;
+    });
+    if (ch) save();
   } catch (e) {}
 })();
 
@@ -1396,5 +1685,6 @@ async function editRow(z, row) {
   save(); render();
 }
 
+ensureGroups();
 seedSync(); // تاني بعد ما الأدلة والمناطق الصناعية اتحملت (عشان المصانع)
 render();

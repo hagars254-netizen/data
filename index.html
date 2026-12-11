@@ -9,8 +9,12 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="introing">
-<div id="intro" aria-hidden="true"><canvas id="introCv"></canvas><div class="introHint"></div></div>
-<div class="bgfx" aria-hidden="true"><img class="lg lg-big" src="logo-full.png" alt=""><i class="c n" style="--x:6%;--y:20%;--s:84px;--d:22s;--dl:-3s"></i><i class="g b" style="--x:88%;--y:14%;--s:62px;--d:26s;--dl:-9s"></i><i class="c b" style="--x:80%;--y:78%;--s:96px;--d:30s;--dl:-14s"></i></div>
+<div id="intro" aria-hidden="true">
+  <div class="ip ip-top"><canvas class="ipc"></canvas><i class="iline iline-top"></i></div>
+  <div class="ip ip-bot"><canvas class="ipc"></canvas><i class="iline iline-bot"></i></div>
+  <canvas id="introCv"></canvas>
+</div>
+<div class="bgfx" aria-hidden="true"><i class="c n" style="--x:6%;--y:18%;--s:30px;--d:20s;--dl:-3s"></i><i class="g b" style="--x:90%;--y:12%;--s:26px;--d:24s;--dl:-9s"></i><i class="c b" style="--x:84%;--y:76%;--s:34px;--d:28s;--dl:-14s"></i><i class="d n" style="--x:14%;--y:62%;--s:20px;--d:18s;--dl:-6s"></i><i class="pl" style="--x:48%;--y:8%;--s:22px;--d:21s;--dl:-12s"></i><i class="r b" style="--x:30%;--y:88%;--s:22px;--d:23s;--dl:-5s"></i><i class="g n" style="--x:72%;--y:42%;--s:28px;--d:26s;--dl:-2s"></i><i class="t b" style="--x:54%;--y:70%;--s:20px;--d:19s;--dl:-10s"></i><i class="c i" style="--x:22%;--y:40%;--s:18px;--d:25s;--dl:-7s"></i><i class="d b" style="--x:94%;--y:56%;--s:18px;--d:17s;--dl:-4s"></i></div>
 <header class="top">
   <div class="brand" id="brand"></div>
   <div class="actions">
@@ -43,6 +47,7 @@
 
 <script src="images.js"></script>
 <script src="images2.js"></script>
+<script src="images3.js"></script>
 <script src="info.js"></script>
 <script src="seed2.js"></script>
 <script src="guides2.js"></script>

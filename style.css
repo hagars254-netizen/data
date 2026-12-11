@@ -391,11 +391,77 @@ body.editing .srcb:not(.gsrc){inset-block-start:auto;inset-block-end:12px}
 
 /* ====== الافتتاحية + خلفية مبسّطة ====== */
 body.introing{overflow:hidden}
-#intro{position:fixed;inset:0;z-index:9999;background:radial-gradient(900px 520px at 70% 10%,rgba(15,124,138,.10),transparent 60%),radial-gradient(800px 480px at 10% 100%,rgba(201,151,59,.14),transparent 60%),#F4F7F9;cursor:pointer;transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1),visibility 0s .9s}
-#intro canvas{display:block;position:absolute;inset:0}
-#intro.out{opacity:0;transform:scale(1.05);visibility:hidden;pointer-events:none}
 body.introing #grid>*,body.introing #title,body.introing #sub{animation-play-state:paused}
 /* خلفية أهدى: اللوجو الكبير أخف وأبطأ، وبقى فيه 3 دواير بس */
 .bgfx .lg-big{opacity:.085;animation-duration:22s}
 @keyframes lgBreathe{0%,100%{transform:translate3d(0,0,0) scale(1) rotate(-.8deg);opacity:.07}50%{transform:translate3d(0,-14px,0) scale(1.035) rotate(.8deg);opacity:.12}}
 .bgfx .c.n{background:rgba(15,124,138,.08)}.bgfx .c.b{background:rgba(201,151,59,.11)}
+
+/* ====== افتتاحية: الخطين بيشدّوا الصفحة ====== */
+#intro{position:fixed;inset:0;z-index:9999;cursor:pointer}
+#intro .ip{position:absolute;inset:0;background:radial-gradient(900px 520px at 70% 10%,rgba(15,124,138,.10),transparent 60%),radial-gradient(800px 480px at 10% 100%,rgba(201,151,59,.14),transparent 60%),#F4F7F9;
+  transition:transform 1.15s cubic-bezier(.76,0,.24,1);will-change:transform}
+#intro .ip-top{clip-path:inset(0 0 50% 0)}
+#intro .ip-bot{clip-path:inset(50% 0 0 0)}
+#intro canvas{position:absolute;inset:0;display:block}
+#intro .iline{position:absolute;width:0;height:clamp(4px,.75vw,8px);background:linear-gradient(90deg,#F6A944,#E8701F);transition:width .95s cubic-bezier(.22,1,.36,1) .1s}
+#intro .iline-top{top:9vh;right:0;border-radius:8px 0 0 8px}
+#intro .iline-bot{bottom:9vh;left:0;border-radius:0 8px 8px 0}
+#intro.draw .iline{width:38%}
+#intro.stretch .iline{width:100%;transition:width .45s cubic-bezier(.65,0,.35,1)}
+#intro.pull .ip-top{transform:translateX(-104%)}
+#intro.pull .ip-bot{transform:translateX(104%)}
+#intro.fast .ip{transition-duration:.6s}#intro.fast .iline{transition-duration:.15s}
+/* اللوجو ثابت صغير في الشريط العلوي */
+.top .brand{display:flex;align-items:center;gap:12px}
+.brand-logo{height:46px;width:auto;display:block;opacity:1;transition:opacity 1s ease .5s}
+body.introing .brand-logo{opacity:0}
+.bname{font-size:1.2rem}
+@media (max-width:700px){.bname{display:none}.brand-logo{height:40px}}
+/* خلفية: أشكال صغيرة بتتحرك بس */
+.bgfx .c.n{background:rgba(15,124,138,.15)}.bgfx .c.b{background:rgba(201,151,59,.22)}.bgfx .c.i{background:rgba(18,38,58,.10)}
+.bgfx .g{border-width:2px}
+.bgfx .r.b{background:rgba(201,151,59,.2)}.bgfx .t.b{background:rgba(201,151,59,.25)}.bgfx .d.n{background:rgba(15,124,138,.2)}.bgfx .d.b{background:rgba(201,151,59,.26)}
+/* شريط المنطقة الفرعية + عدّاد الإعلانات */
+.sbar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px}
+.sblab{font-weight:700;color:var(--muted)}
+.sbchips{display:flex;flex-wrap:wrap;gap:8px}
+.sbchips .pchip.zero{opacity:.55}
+.sec .cnt{position:absolute;top:26px;inset-inline-end:28px;z-index:1;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.2);font-weight:700;font-size:.95rem;backdrop-filter:blur(2px)}
+.sec .cnt:empty{display:none}
+.card small{display:block;margin-top:6px}
+
+/* ====== جدول بطاقة الطلب ====== */
+.rlist{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.rcard.rsheet{padding:14px;gap:10px}
+.rtable{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.rrow{display:grid;grid-template-columns:118px 1fr;border-bottom:1px solid var(--line)}
+.rrow:last-child{border-bottom:0}
+.rk{background:#EEF3F5;color:var(--ink);font-weight:700;font-size:.9rem;padding:10px 12px;display:flex;align-items:center;border-inline-end:1px solid var(--line)}
+.rv{padding:9px 12px;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+.rwhat{font-weight:700;font-size:1.02rem;line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
+.rctrl{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.rpills{display:inline-flex;flex-wrap:wrap;gap:6px}
+.rpill{font:inherit;font-size:.85rem;font-weight:700;padding:4px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer;transition:all .15s}
+.rpill:hover{border-color:var(--brass);color:var(--ink)}
+.rpill.on.yes{background:#DDF3E6;border-color:#2E8B57;color:#1E6B41}
+.rpill.on.no{background:#FBF1DC;border-color:var(--brass);color:#8A6112}
+.rpill.on.cancel{background:#ECEFF1;border-color:#9AA7B1;color:#455A64}
+.rcnt{display:inline-flex;align-items:center;gap:6px;background:var(--bg);padding:3px 8px;border-radius:999px;border:1px solid var(--line)}
+.rcnt-lbl{font-size:.8rem;color:var(--muted);font-weight:600}
+.rcnt b{min-width:1.6ch;text-align:center;font-size:1rem;color:var(--ink)}
+.rcnt button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;font:inherit;font-size:1rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.rcnt button:hover{border-color:var(--brass);background:#FFFDF7}
+.rnotes-txt{font-size:.9rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.rwith{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
+.rmuted{color:var(--muted);opacity:.65}
+@media (max-width:480px){.rlist{grid-template-columns:1fr}.rrow{grid-template-columns:96px 1fr}}
+
+.rtable-dlg .rtable{margin-top:4px}
+.rtable-dlg textarea,.rtable-dlg input{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;width:100%}
+.rcnt-inp{display:inline-flex;align-items:center;gap:6px}
+.rcnt-inp[hidden]{display:none}
+.rcnt-inp span{font-size:.85rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.rcnt-inp input{width:76px!important;text-align:center;font-weight:700}
+.rwith-inp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:520px){.rwith-inp{grid-template-columns:1fr}}
