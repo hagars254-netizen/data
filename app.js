@@ -1688,3 +1688,19 @@ async function editRow(z, row) {
 ensureGroups();
 seedSync(); // تاني بعد ما الأدلة والمناطق الصناعية اتحملت (عشان المصانع)
 render();
+
+/* ====== فتح وإغلاق المينيو في الموبايل ====== */
+(function initMobileMenu() {
+  const btn = $('menuToggle'), nav = $('navActions');
+  if (!btn || !nav) return;
+  const setOpen = on => {
+    nav.classList.toggle('open', on);
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    btn.innerHTML = on
+      ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6l-12 12"/></svg>'
+      : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  };
+  btn.onclick = e => { e.stopPropagation(); setOpen(!nav.classList.contains('open')); };
+  nav.addEventListener('click', e => { if (e.target.closest('button')) setOpen(false); });
+  document.addEventListener('click', e => { if (!e.target.closest('.top')) setOpen(false); });
+})();
