@@ -46,10 +46,12 @@ window.SEED3 = [
    "images/rh96_02.jpg",
    "images/rh96_03.jpg",
    "images/rh96_04.jpg",
-   "images/rh96_05.jpg"
+   "images/rh96_05.jpg",
+   "images/rh96_06.jpg",
+   "images/rh96_07.jpg"
   ],
   "g": "القاهرة",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "القاهرة الجديدة",
@@ -57,11 +59,11 @@ window.SEED3 = [
   "deal": "rent",
   "type": "apartment",
   "avail": true,
-  "price": "",
+  "price": "45000",
   "rooms": 3,
   "baths": 2,
   "size": 131,
-  "phone": "",
+  "phone": "01096169",
   "source": "owner",
   "title": {
    "ar": "شقة مفروشة فرش فندقي 131 م² – الرحاب 2 (مجموعة 121)",
@@ -76,8 +78,8 @@ window.SEED3 = [
    "zh": "一楼 – 朝北"
   },
   "note": {
-   "ar": "مدة الإيجار قصيرة أو طويلة؛ السعر ورقم التواصل غير ظاهرين في الملف (الملف ناقص) – يرجى استكمالهما",
-   "zh": "可短租或长租；文件不完整，价格和联系电话未显示，请补充"
+   "ar": "مدة الإيجار قصيرة أو طويلة؛ سنة بـ 45 ألف (قابل للتفاوض)",
+   "zh": "可短租或长租；按一年合同月租45,000埃及镑（可议价）"
   },
   "features": {
    "ar": [
@@ -93,9 +95,19 @@ window.SEED3 = [
     "开阔花园景观"
    ]
   },
-  "images": [],
+  "images": [
+   "images/rh121f_01.jpg",
+   "images/rh121f_02.jpg",
+   "images/rh121f_03.jpg",
+   "images/rh121f_04.jpg",
+   "images/rh121f_05.jpg",
+   "images/rh121f_06.jpg",
+   "images/rh121f_07.jpg",
+   "images/rh121f_08.jpg",
+   "images/rh121f_09.jpg"
+  ],
   "g": "القاهرة",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "القاهرة الجديدة",
@@ -143,10 +155,15 @@ window.SEED3 = [
    "images/rm177_02.jpg",
    "images/rm177_03.jpg",
    "images/rm177_04.jpg",
-   "images/rm177_05.jpg"
+   "images/rm177_05.jpg",
+   "images/rm177_06.jpg",
+   "images/rm177_07.jpg",
+   "images/rm177_08.jpg",
+   "images/rm177_09.jpg",
+   "images/rm177_10.jpg"
   ],
   "g": "القاهرة",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "القاهرة الجديدة",
@@ -193,10 +210,15 @@ window.SEED3 = [
    "images/aucfifth_02.jpg",
    "images/aucfifth_03.jpg",
    "images/aucfifth_04.jpg",
-   "images/aucfifth_05.jpg"
+   "images/aucfifth_05.jpg",
+   "images/aucfifth_06.jpg",
+   "images/aucfifth_07.jpg",
+   "images/aucfifth_08.jpg",
+   "images/aucfifth_09.jpg",
+   "images/aucfifth_10.jpg"
   ],
   "g": "القاهرة",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "القاهرة الجديدة",
@@ -245,14 +267,24 @@ window.SEED3 = [
    ]
   },
   "images": [
-   "images/gard_a_01.jpg",
    "images/gard_a_02.jpg",
    "images/gard_a_03.jpg",
    "images/gard_a_04.jpg",
-   "images/gard_a_05.jpg"
+   "images/gard_a_05.jpg",
+   "images/gard_a_06.jpg",
+   "images/gard_a_07.jpg",
+   "images/gard_a_08.jpg",
+   "images/gard_a_09.jpg",
+   "images/gard_a_10.jpg",
+   "images/gard_a_11.jpg",
+   "images/gard_a_12.jpg",
+   "images/gard_a_13.jpg",
+   "images/gard_a_14.jpg",
+   "images/gard_a_15.jpg",
+   "images/gard_a_16.jpg"
   ],
   "g": "القاهرة",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "القاهرة الجديدة",
@@ -298,10 +330,15 @@ window.SEED3 = [
    "images/gard_b_02.jpg",
    "images/gard_b_03.jpg",
    "images/gard_b_04.jpg",
-   "images/gard_b_05.jpg"
+   "images/gard_b_05.jpg",
+   "images/gard_b_06.jpg",
+   "images/gard_b_07.jpg",
+   "images/gard_b_08.jpg",
+   "images/gard_b_09.jpg",
+   "images/gard_b_10.jpg"
   ],
   "g": "القاهرة",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "القاهرة الجديدة",
@@ -349,10 +386,15 @@ window.SEED3 = [
    "images/nakheel_02.jpg",
    "images/nakheel_03.jpg",
    "images/nakheel_04.jpg",
-   "images/nakheel_05.jpg"
+   "images/nakheel_05.jpg",
+   "images/nakheel_06.jpg",
+   "images/nakheel_07.jpg",
+   "images/nakheel_08.jpg",
+   "images/nakheel_09.jpg",
+   "images/nakheel_10.jpg"
   ],
   "g": "القاهرة",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "القاهرة الجديدة",
@@ -402,10 +444,14 @@ window.SEED3 = [
    "images/hakayat_02.jpg",
    "images/hakayat_03.jpg",
    "images/hakayat_04.jpg",
-   "images/hakayat_05.jpg"
+   "images/hakayat_05.jpg",
+   "images/hakayat_06.jpg",
+   "images/hakayat_07.jpg",
+   "images/hakayat_08.jpg",
+   "images/hakayat_09.jpg"
   ],
   "g": "القاهرة",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "القاهرة الجديدة",
@@ -456,10 +502,14 @@ window.SEED3 = [
    "images/hay2duplex_02.jpg",
    "images/hay2duplex_03.jpg",
    "images/hay2duplex_04.jpg",
-   "images/hay2duplex_05.jpg"
+   "images/hay2duplex_05.jpg",
+   "images/hay2duplex_06.jpg",
+   "images/hay2duplex_07.jpg",
+   "images/hay2duplex_08.jpg",
+   "images/hay2duplex_09.jpg"
   ],
   "g": "القاهرة",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "القاهرة الجديدة",
@@ -505,10 +555,11 @@ window.SEED3 = [
    "images/hay2villa_02.jpg",
    "images/hay2villa_03.jpg",
    "images/hay2villa_04.jpg",
-   "images/hay2villa_05.jpg"
+   "images/hay2villa_05.jpg",
+   "images/hay2villa_06.jpg"
   ],
   "g": "القاهرة",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "القاهرة الجديدة",
@@ -561,10 +612,15 @@ window.SEED3 = [
    "images/tamrhenna_02.jpg",
    "images/tamrhenna_03.jpg",
    "images/tamrhenna_04.jpg",
-   "images/tamrhenna_05.jpg"
+   "images/tamrhenna_05.jpg",
+   "images/tamrhenna_06.jpg",
+   "images/tamrhenna_07.jpg",
+   "images/tamrhenna_08.jpg",
+   "images/tamrhenna_09.jpg",
+   "images/tamrhenna_10.jpg"
   ],
   "g": "القاهرة",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "القاهرة الجديدة",
@@ -661,10 +717,15 @@ window.SEED3 = [
    "images/banafseg25_02.jpg",
    "images/banafseg25_03.jpg",
    "images/banafseg25_04.jpg",
-   "images/banafseg25_05.jpg"
+   "images/banafseg25_05.jpg",
+   "images/banafseg25_06.jpg",
+   "images/banafseg25_07.jpg",
+   "images/banafseg25_08.jpg",
+   "images/banafseg25_09.jpg",
+   "images/banafseg25_10.jpg"
   ],
   "g": "القاهرة",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "القاهرة الجديدة",
@@ -719,10 +780,25 @@ window.SEED3 = [
    "images/sa_duplex_02.jpg",
    "images/sa_duplex_03.jpg",
    "images/sa_duplex_04.jpg",
-   "images/sa_duplex_05.jpg"
+   "images/sa_duplex_05.jpg",
+   "images/sa_duplex_06.jpg",
+   "images/sa_duplex_07.jpg",
+   "images/sa_duplex_08.jpg",
+   "images/sa_duplex_09.jpg",
+   "images/sa_duplex_10.jpg",
+   "images/sa_duplex_11.jpg",
+   "images/sa_duplex_12.jpg",
+   "images/sa_duplex_13.jpg",
+   "images/sa_duplex_14.jpg",
+   "images/sa_duplex_15.jpg",
+   "images/sa_duplex_16.jpg",
+   "images/sa_duplex_17.jpg",
+   "images/sa_duplex_18.jpg",
+   "images/sa_duplex_19.jpg",
+   "images/sa_duplex_20.jpg"
   ],
   "g": "القاهرة",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "القاهرة الجديدة",
@@ -812,10 +888,11 @@ window.SEED3 = [
    "images/sa_base_02.jpg",
    "images/sa_base_03.jpg",
    "images/sa_base_04.jpg",
-   "images/sa_base_05.jpg"
+   "images/sa_base_05.jpg",
+   "images/sa_base_06.jpg"
   ],
   "g": "القاهرة",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "القاهرة الجديدة",
@@ -861,10 +938,15 @@ window.SEED3 = [
    "images/sa_studioB_02.jpg",
    "images/sa_studioB_03.jpg",
    "images/sa_studioB_04.jpg",
-   "images/sa_studioB_05.jpg"
+   "images/sa_studioB_05.jpg",
+   "images/sa_studioB_06.jpg",
+   "images/sa_studioB_07.jpg",
+   "images/sa_studioB_08.jpg",
+   "images/sa_studioB_09.jpg",
+   "images/sa_studioB_10.jpg"
   ],
   "g": "القاهرة",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "القاهرة الجديدة",
@@ -912,10 +994,15 @@ window.SEED3 = [
    "images/sa_villa_02.jpg",
    "images/sa_villa_03.jpg",
    "images/sa_villa_04.jpg",
-   "images/sa_villa_05.jpg"
+   "images/sa_villa_05.jpg",
+   "images/sa_villa_06.jpg",
+   "images/sa_villa_07.jpg",
+   "images/sa_villa_08.jpg",
+   "images/sa_villa_09.jpg",
+   "images/sa_villa_10.jpg"
   ],
   "g": "القاهرة",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "القاهرة الجديدة",
@@ -971,10 +1058,13 @@ window.SEED3 = [
    "images/shewifat_02.jpg",
    "images/shewifat_03.jpg",
    "images/shewifat_04.jpg",
-   "images/shewifat_05.jpg"
+   "images/shewifat_05.jpg",
+   "images/shewifat_06.jpg",
+   "images/shewifat_07.jpg",
+   "images/shewifat_08.jpg"
   ],
   "g": "القاهرة",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "بدر",
@@ -1021,10 +1111,15 @@ window.SEED3 = [
    "images/badr_apt_02.jpg",
    "images/badr_apt_03.jpg",
    "images/badr_apt_04.jpg",
-   "images/badr_apt_05.jpg"
+   "images/badr_apt_05.jpg",
+   "images/badr_apt_06.jpg",
+   "images/badr_apt_07.jpg",
+   "images/badr_apt_08.jpg",
+   "images/badr_apt_09.jpg",
+   "images/badr_apt_10.jpg"
   ],
   "g": "القاهرة",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "العاشر من رمضان",
@@ -1110,10 +1205,13 @@ window.SEED3 = [
    "images/r10_west_02.jpg",
    "images/r10_west_03.jpg",
    "images/r10_west_04.jpg",
-   "images/r10_west_05.jpg"
+   "images/r10_west_05.jpg",
+   "images/r10_west_06.jpg",
+   "images/r10_west_07.jpg",
+   "images/r10_west_08.jpg"
   ],
   "g": "الشرقية",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "العاشر من رمضان",
@@ -1164,10 +1262,15 @@ window.SEED3 = [
    "images/r10_25a_02.jpg",
    "images/r10_25a_03.jpg",
    "images/r10_25a_04.jpg",
-   "images/r10_25a_05.jpg"
+   "images/r10_25a_05.jpg",
+   "images/r10_25a_06.jpg",
+   "images/r10_25a_07.jpg",
+   "images/r10_25a_08.jpg",
+   "images/r10_25a_09.jpg",
+   "images/r10_25a_10.jpg"
   ],
   "g": "الشرقية",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "العاشر من رمضان",
@@ -1218,10 +1321,13 @@ window.SEED3 = [
    "images/r10_8th_02.jpg",
    "images/r10_8th_03.jpg",
    "images/r10_8th_04.jpg",
-   "images/r10_8th_05.jpg"
+   "images/r10_8th_05.jpg",
+   "images/r10_8th_06.jpg",
+   "images/r10_8th_07.jpg",
+   "images/r10_8th_08.jpg"
   ],
   "g": "الشرقية",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "العاشر من رمضان",
@@ -1264,10 +1370,15 @@ window.SEED3 = [
    "images/r10_25b_02.jpg",
    "images/r10_25b_03.jpg",
    "images/r10_25b_04.jpg",
-   "images/r10_25b_05.jpg"
+   "images/r10_25b_05.jpg",
+   "images/r10_25b_06.jpg",
+   "images/r10_25b_07.jpg",
+   "images/r10_25b_08.jpg",
+   "images/r10_25b_09.jpg",
+   "images/r10_25b_10.jpg"
   ],
   "g": "الشرقية",
-  "rev": 1
+  "rev": 2
  },
  {
   "a": "العاشر من رمضان",
@@ -1452,11 +1563,13 @@ window.SEED3 = [
    "images/f10_702_02.jpg",
    "images/f10_702_03.jpg",
    "images/f10_702_04.jpg",
-   "images/f10_702_05.jpg"
+   "images/f10_702_05.jpg",
+   "images/f10_702_06.jpg",
+   "images/f10_702_07.jpg"
   ],
   "z": "مدينة العاشر من رمضان",
   "type": "factory",
-  "rev": 1
+  "rev": 2
  },
  {
   "deal": "rent",
@@ -1502,11 +1615,15 @@ window.SEED3 = [
    "images/f10_1224a_02.jpg",
    "images/f10_1224a_03.jpg",
    "images/f10_1224a_04.jpg",
-   "images/f10_1224a_05.jpg"
+   "images/f10_1224a_05.jpg",
+   "images/f10_1224a_06.jpg",
+   "images/f10_1224a_07.jpg",
+   "images/f10_1224a_08.jpg",
+   "images/f10_1224a_09.jpg"
   ],
   "z": "مدينة العاشر من رمضان",
   "type": "factory",
-  "rev": 1
+  "rev": 2
  },
  {
   "deal": "rent",
@@ -1602,11 +1719,12 @@ window.SEED3 = [
    "images/fb_store_02.jpg",
    "images/fb_store_03.jpg",
    "images/fb_store_04.jpg",
-   "images/fb_store_05.jpg"
+   "images/fb_store_05.jpg",
+   "images/fb_store_06.jpg"
   ],
   "z": "مدينة بدر الصناعية",
   "type": "factory",
-  "rev": 1
+  "rev": 2
  },
  {
   "deal": "rent",
@@ -1650,11 +1768,14 @@ window.SEED3 = [
    "images/fb_spin_r_02.jpg",
    "images/fb_spin_r_03.jpg",
    "images/fb_spin_r_04.jpg",
-   "images/fb_spin_r_05.jpg"
+   "images/fb_spin_r_05.jpg",
+   "images/fb_spin_r_06.jpg",
+   "images/fb_spin_r_07.jpg",
+   "images/fb_spin_r_08.jpg"
   ],
   "z": "مدينة بدر الصناعية",
   "type": "factory",
-  "rev": 1
+  "rev": 2
  },
  {
   "deal": "sale",
@@ -1698,11 +1819,14 @@ window.SEED3 = [
    "images/fb_spin_s_02.jpg",
    "images/fb_spin_s_03.jpg",
    "images/fb_spin_s_04.jpg",
-   "images/fb_spin_s_05.jpg"
+   "images/fb_spin_s_05.jpg",
+   "images/fb_spin_s_06.jpg",
+   "images/fb_spin_s_07.jpg",
+   "images/fb_spin_s_08.jpg"
   ],
   "z": "مدينة بدر الصناعية",
   "type": "factory",
-  "rev": 1
+  "rev": 2
  },
  {
   "deal": "rent",
@@ -1746,11 +1870,14 @@ window.SEED3 = [
    "images/fb_2800_02.jpg",
    "images/fb_2800_03.jpg",
    "images/fb_2800_04.jpg",
-   "images/fb_2800_05.jpg"
+   "images/fb_2800_05.jpg",
+   "images/fb_2800_06.jpg",
+   "images/fb_2800_07.jpg",
+   "images/fb_2800_08.jpg"
   ],
   "z": "مدينة بدر الصناعية",
   "type": "factory",
-  "rev": 1
+  "rev": 2
  },
  {
   "deal": "rent",
@@ -1840,11 +1967,13 @@ window.SEED3 = [
    "images/fb_sale4300_02.jpg",
    "images/fb_sale4300_03.jpg",
    "images/fb_sale4300_04.jpg",
-   "images/fb_sale4300_05.jpg"
+   "images/fb_sale4300_05.jpg",
+   "images/fb_sale4300_06.jpg",
+   "images/fb_sale4300_07.jpg"
   ],
   "z": "مدينة بدر الصناعية",
   "type": "factory",
-  "rev": 1
+  "rev": 2
  },
  {
   "deal": "rent",
@@ -1888,11 +2017,13 @@ window.SEED3 = [
    "images/fb_4200_r_02.jpg",
    "images/fb_4200_r_03.jpg",
    "images/fb_4200_r_04.jpg",
-   "images/fb_4200_r_05.jpg"
+   "images/fb_4200_r_05.jpg",
+   "images/fb_4200_r_06.jpg",
+   "images/fb_4200_r_07.jpg"
   ],
   "z": "مدينة بدر الصناعية",
   "type": "factory",
-  "rev": 1
+  "rev": 2
  },
  {
   "deal": "sale",
@@ -1936,11 +2067,13 @@ window.SEED3 = [
    "images/fb_4200_s_02.jpg",
    "images/fb_4200_s_03.jpg",
    "images/fb_4200_s_04.jpg",
-   "images/fb_4200_s_05.jpg"
+   "images/fb_4200_s_05.jpg",
+   "images/fb_4200_s_06.jpg",
+   "images/fb_4200_s_07.jpg"
   ],
   "z": "مدينة بدر الصناعية",
   "type": "factory",
-  "rev": 1
+  "rev": 2
  },
  {
   "deal": "rent",
@@ -1982,11 +2115,13 @@ window.SEED3 = [
    "images/fb_cloth_02.jpg",
    "images/fb_cloth_03.jpg",
    "images/fb_cloth_04.jpg",
-   "images/fb_cloth_05.jpg"
+   "images/fb_cloth_05.jpg",
+   "images/fb_cloth_06.jpg",
+   "images/fb_cloth_07.jpg"
   ],
   "z": "مدينة بدر الصناعية",
   "type": "factory",
-  "rev": 1
+  "rev": 2
  }
 ,
 {
@@ -2001,7 +2136,7 @@ window.SEED3 = [
  "baths": 2,
  "phone": "01064070",
  "source": "owner",
- "rev": 1,
+ "rev": 2,
  "title": {
   "ar": "شقة للإيجار في الرحاب – أول سكن (مجموعة 88)",
   "zh": "拉哈卜出租公寓 – 首次入住（88组团）"
@@ -2044,7 +2179,8 @@ window.SEED3 = [
   "images/rh88_07.jpg",
   "images/rh88_08.jpg",
   "images/rh88_09.jpg",
-  "images/rh88_10.jpg"
+  "images/rh88_10.jpg",
+  "images/rh88_11.jpg"
  ]
 },
 {
@@ -2058,7 +2194,7 @@ window.SEED3 = [
  "rooms": 2,
  "baths": 1,
  "size": 90,
- "phone": "+31685758131",
+ "phone": "+31685758",
  "source": "owner",
  "rev": 1,
  "title": {
@@ -2117,7 +2253,7 @@ window.SEED3 = [
  "rooms": 2,
  "baths": 1,
  "size": 99,
- "phone": "01202877774 / 01202877",
+ "phone": "01202877",
  "source": "owner",
  "rev": 1,
  "title": {
@@ -2165,7 +2301,7 @@ window.SEED3 = [
 {
  "g": "القاهرة",
  "a": "القاهرة الجديدة",
- "sub": "الرحاب",
+ "sub": "التجمع الأول",
  "deal": "rent",
  "type": "apartment",
  "avail": true,
@@ -2520,6 +2656,514 @@ window.SEED3 = [
   "images/rh132_03.jpg",
   "images/rh132_04.jpg",
   "images/rh132_05.jpg"
+ ]
+},
+{
+ "g": "القاهرة",
+ "a": "القاهرة الجديدة",
+ "sub": "الرحاب",
+ "avail": true,
+ "source": "owner",
+ "rev": 2,
+ "deal": "rent",
+ "type": "apartment",
+ "price": "33000",
+ "rooms": 3,
+ "phone": "01145125",
+ "title": {
+  "ar": "شقة للإيجار – الرحاب (أمام بوابة 4 نادي الرحاب)",
+  "zh": "拉哈卜公寓出租（俱乐部4号门正对面）"
+ },
+ "loc": {
+  "ar": "مدينة الرحاب – أمام بوابة 4 نادي الرحاب مباشرة (عند الصيدلية)",
+  "zh": "拉哈卜城 – 拉哈卜俱乐部4号门正对面（药房旁）"
+ },
+ "floor": {
+  "ar": "الثاني – بأسانسير",
+  "zh": "二楼（有电梯）"
+ },
+ "note": {
+  "ar": "الإيجار 33 ألف جنيه شهرياً؛ غير مجروحة نهائي؛ رقم المالك",
+  "zh": "月租33,000埃及镑；该房源未被反复对外推广；房东直租"
+ },
+ "features": {
+  "ar": [
+   "أمام بوابة 4 نادي الرحاب مباشرة (عند الصيدلية)",
+   "قريبة جداً من الفود كورت والسوق (5 دقائق مشي)",
+   "الدور الثاني – يوجد أسانسير"
+  ],
+  "zh": [
+   "正对拉哈卜俱乐部4号门（药房旁）",
+   "离美食广场和市场很近（步行5分钟）",
+   "二楼 – 有电梯"
+  ]
+ },
+ "images": [
+  "images/rh4gate_01.jpg",
+  "images/rh4gate_02.jpg",
+  "images/rh4gate_03.jpg",
+  "images/rh4gate_04.jpg",
+  "images/rh4gate_05.jpg",
+  "images/rh4gate_06.jpg",
+  "images/rh4gate_07.jpg",
+  "images/rh4gate_08.jpg",
+  "images/rh4gate_09.jpg"
+ ]
+},
+{
+ "g": "القاهرة",
+ "a": "القاهرة الجديدة",
+ "sub": "الرحاب",
+ "avail": true,
+ "source": "owner",
+ "rev": 1,
+ "deal": "rent",
+ "type": "apartment",
+ "price": "35000",
+ "rooms": 3,
+ "baths": 3,
+ "size": 160,
+ "phone": "01222906",
+ "title": {
+  "ar": "شقة للإيجار 160 م² – الرحاب (مجموعة 36)",
+  "zh": "拉哈卜公寓出租 160㎡（36组团）"
+ },
+ "loc": {
+  "ar": "مدينة الرحاب – مجموعة 36 – عمارة 7 – شقة 42 (السوق القديم – بوابة 6)",
+  "zh": "拉哈卜城 – 36组团 – 7号楼 – 42号公寓（旧市场 – 6号门）"
+ },
+ "floor": {
+  "ar": "الرابع – بأسانسير",
+  "zh": "四楼（有电梯）"
+ },
+ "commission": {
+  "ar": "نصف شهر على السنة (المالك يدفعها)",
+  "zh": "年合同半个月租金（由房东支付）"
+ },
+ "note": {
+  "ar": "المطلوب 35 ألف جنيه شهرياً؛ رقم المالك",
+  "zh": "月租35,000埃及镑；房东直租"
+ },
+ "features": {
+  "ar": [
+   "160 م² – الدور الرابع (يوجد أسانسير)",
+   "3 غرف (منهم غرفة ماستر) + 3 حمام",
+   "تشطيب خاص – أرضيات خشب – أوبن كيتشن"
+  ],
+  "zh": [
+   "160平方米 – 四楼（有电梯）",
+   "3间卧室（含1间主卧）+ 3个卫生间",
+   "特别装修 – 木地板 – 开放式厨房"
+  ]
+ },
+ "images": [
+  "images/rh36_01.jpg",
+  "images/rh36_02.jpg",
+  "images/rh36_03.jpg",
+  "images/rh36_04.jpg",
+  "images/rh36_05.jpg",
+  "images/rh36_06.jpg",
+  "images/rh36_07.jpg",
+  "images/rh36_08.jpg",
+  "images/rh36_09.jpg",
+  "images/rh36_10.jpg"
+ ]
+},
+{
+ "g": "القاهرة",
+ "a": "القاهرة الجديدة",
+ "sub": "الرحاب",
+ "avail": true,
+ "source": "owner",
+ "rev": 1,
+ "deal": "sale",
+ "type": "apartment",
+ "price": "6500000",
+ "rooms": 3,
+ "baths": 2,
+ "size": 127,
+ "phone": "01006516",
+ "title": {
+  "ar": "شقة للبيع 127 م² – الرحاب (المرحلة الثالثة، بوابة 13)",
+  "zh": "拉哈卜公寓出售 127㎡（第三期，13号门）"
+ },
+ "loc": {
+  "ar": "مدينة الرحاب – المرحلة الثالثة – بوابة 13 – مجموعة 47 – عمارة 5 – شقة 24",
+  "zh": "拉哈卜城 – 第三期 – 13号门 – 47组团 – 5号楼 – 24号公寓"
+ },
+ "floor": {
+  "ar": "الثاني – بأسانسير",
+  "zh": "二楼（有电梯）"
+ },
+ "commission": {
+  "ar": "1% (اتفاق البروكرز)",
+  "zh": "1%（中介协议）"
+ },
+ "note": {
+  "ar": "السعر 6.5 مليون جنيه نهائي؛ بيع من المالك مباشرة (الوسطاء يمتنعون)",
+  "zh": "一口价650万埃及镑；房东直售（谢绝中介）"
+ },
+ "features": {
+  "ar": [
+   "127 م² أقل تحميل",
+   "3 غرف + 2 حمام + ريسبشن",
+   "تشطيب سوبر لوكس (تشطيبات خاصة في الصالون والمطبخ والحمامات)",
+   "إنتركم – غاز طبيعي",
+   "واجهة بحرية – مساحات خضراء – قريبة من المسجد ومول 2 وجيتواي مول"
+  ],
+  "zh": [
+   "127平方米（净面积）",
+   "3间卧室 + 2个卫生间 + 客厅",
+   "超豪华装修（客厅、厨房、卫生间特别装修）",
+   "对讲机 – 天然气",
+   "朝北 – 绿地环绕 – 靠近清真寺、2号商场和Gateway商场"
+  ]
+ },
+ "images": [
+  "images/rh127s_01.jpg",
+  "images/rh127s_02.jpg",
+  "images/rh127s_03.jpg",
+  "images/rh127s_04.jpg",
+  "images/rh127s_05.jpg",
+  "images/rh127s_06.jpg",
+  "images/rh127s_07.jpg",
+  "images/rh127s_08.jpg",
+  "images/rh127s_09.jpg"
+ ]
+},
+{
+ "g": "القاهرة",
+ "a": "القاهرة الجديدة",
+ "sub": "الرحاب",
+ "avail": true,
+ "source": "owner",
+ "rev": 1,
+ "deal": "sale",
+ "type": "apartment",
+ "price": "11000000",
+ "rooms": 3,
+ "baths": 3,
+ "size": 182,
+ "phone": "01220201",
+ "title": {
+  "ar": "شقة للبيع 182 م² – الرحاب 2 (مجموعة 119)",
+  "zh": "拉哈卜2期公寓出售 182㎡（119组团）"
+ },
+ "loc": {
+  "ar": "الرحاب 2 – مجموعة 119 – عند بوابة 22 وقريبة من بوابة السوق الشرقي (بوابة 23؛ 22 أقرب)",
+  "zh": "拉哈卜2期 – 119组团 – 22号门旁，靠近东市场门（23号门；22号门更近）"
+ },
+ "floor": {
+  "ar": "الخامس – 2 أسانسير",
+  "zh": "五楼（2部电梯）"
+ },
+ "note": {
+  "ar": "المطلوب 11 مليون جنيه؛ من المالك مباشرة للجادين فقط",
+  "zh": "要价1,100万埃及镑；房东直售，仅限诚意买家"
+ },
+ "features": {
+  "ar": [
+   "182 م² – الدور الخامس (يوجد 2 أسانسير)",
+   "بحري بالكامل – فيو مفتوح",
+   "ريسبشن 3 قطع + تراس كبير في الريسبشن",
+   "3 غرف نوم (منهم واحدة ماستر) + 3 حمام",
+   "تشطيبات فاخرة",
+   "مكان متقفل",
+   "قريبة جداً من السوق الشرقي وجميع الخدمات"
+  ],
+  "zh": [
+   "182平方米 – 五楼（2部电梯）",
+   "完全朝北 – 视野开阔",
+   "三件套客厅 + 客厅大露台",
+   "3间卧室（含1间主卧）+ 3个卫生间",
+   "高档装修",
+   "带锁储物间",
+   "离东市场及各项服务设施很近"
+  ]
+ },
+ "images": [
+  "images/rh182s_01.jpg",
+  "images/rh182s_02.jpg",
+  "images/rh182s_03.jpg",
+  "images/rh182s_04.jpg",
+  "images/rh182s_05.jpg",
+  "images/rh182s_06.jpg",
+  "images/rh182s_07.jpg",
+  "images/rh182s_08.jpg",
+  "images/rh182s_09.jpg"
+ ]
+},
+{
+ "g": "القاهرة",
+ "a": "القاهرة الجديدة",
+ "sub": "الرحاب",
+ "source": "owner",
+ "rev": 1,
+ "avail": true,
+ "type": "apartment",
+ "deal": "rent",
+ "price": "40000",
+ "rooms": 3,
+ "baths": 3,
+ "size": 171,
+ "phone": "01011934",
+ "title": {
+  "ar": "شقة مفروشة للإيجار 171 م² – الرحاب (المرحلة الرابعة – بوابة 14)",
+  "zh": "拉哈卜家具公寓出租 171㎡（第四期 – 14号门）"
+ },
+ "loc": {
+  "ar": "الرحاب – المرحلة الرابعة – بوابة 14 – المنطقة 20 – مجموعة 72 – عمارة 9 – شقة 21",
+  "zh": "拉哈卜 – 第四期 – 14号门 – 20区 – 72组团 – 9号楼 – 21号公寓"
+ },
+ "floor": {
+  "ar": "دور ثاني بدون أسانسير",
+  "zh": "二楼（无电梯）"
+ },
+ "note": {
+  "ar": "40,000 جنيه شهرياً (تفاوض بسيط لسرعة الإيجار)؛ لمدة طويلة 6 أشهر على الأقل؛ رقم المالك",
+  "zh": "月租40,000埃及镑（为尽快出租可小幅议价）；长租，至少6个月；房东直租"
+ },
+ "features": {
+  "ar": [
+   "171 م² – شقة طرفية وبحري",
+   "3 غرف نوم + 3 حمام (منهم واحد ماستر) + ريسبشن كبير",
+   "فيو مميز على حديقة",
+   "بحالة ممتازة وتشطيبات جيدة جداً – فرش ومحتويات بحالة ممتازة"
+  ],
+  "zh": [
+   "171平方米 – 转角单元，朝北",
+   "3间卧室 + 3个卫生间（含1个主卫）+ 大客厅",
+   "优美花园景观",
+   "状况极佳，装修很好 – 家具家电状态极佳"
+  ]
+ },
+ "images": [
+  "images/rh4p14_01.jpg",
+  "images/rh4p14_02.jpg",
+  "images/rh4p14_03.jpg",
+  "images/rh4p14_04.jpg",
+  "images/rh4p14_05.jpg",
+  "images/rh4p14_06.jpg",
+  "images/rh4p14_07.jpg",
+  "images/rh4p14_08.jpg",
+  "images/rh4p14_09.jpg",
+  "images/rh4p14_10.jpg"
+ ]
+},
+{
+ "g": "القاهرة",
+ "a": "القاهرة الجديدة",
+ "sub": "الرحاب",
+ "source": "owner",
+ "rev": 1,
+ "avail": true,
+ "type": "apartment",
+ "deal": "rent",
+ "price": "25000",
+ "rooms": 3,
+ "baths": 2,
+ "size": 123,
+ "phone": "01118815",
+ "title": {
+  "ar": "شقة غير مفروشة 123 م² للإيجار – الرحاب 1 (المرحلة الثانية)",
+  "zh": "拉哈卜1期无家具公寓出租 123㎡（第二期）"
+ },
+ "loc": {
+  "ar": "الرحاب 1 – المرحلة الثانية (م 41 – عمارة 1 – شقة 13) – قريبة من الفود كورت القديم وبوابة 6 والسوق القديم",
+  "zh": "拉哈卜1期 – 第二期（41区 – 1号楼 – 13号公寓）– 靠近旧美食广场、6号门和旧市场"
+ },
+ "floor": {
+  "ar": "الأول فوق الأرضي – العمارة بدون أسانسير",
+  "zh": "二楼（地上一层之上）– 楼内无电梯"
+ },
+ "note": {
+  "ar": "25,000 جنيه شهرياً (نهائي) للسنة الأولى و27,500 للسنة الثانية (زيادة 10%)؛ مدة العقد سنتان؛ مقدم شهر 25,000 + تأمين شهرين 50,000 (الإجمالي 75,000)؛ الصيانة السنوية على المستأجر؛ العمولة على المستأجر فقط",
+  "zh": "月租25,000埃及镑（一口价），第二年27,500（涨10%）；合同期两年；预付一个月25,000 + 押金两个月50,000（合计75,000）；年度维护费由租客承担；中介佣金仅由租客支付"
+ },
+ "features": {
+  "ar": [
+   "123 م² – غير مفروشة – تشطيب سوبر لوكس وتجديد حديث – جاهزة للسكن",
+   "3 غرف نوم + ريسبشن وصالة + حمامان + مطبخ + بلكونتان",
+   "ألوميتال فاخر جديد للشبابيك وأبواب البلكونات",
+   "أرضيات رخام طبيعي بالريسبشن والصالة وباركيه أرو بالغرفة الرئيسية",
+   "باب تركي مصفح فاخر بثلاثة كالون",
+   "قريبة من فتح الله هايبر ماركت ومجمع البنوك ومجمع العيادات والمدرسة البريطانية ومدرسة فيوتشر"
+  ],
+  "zh": [
+   "123平方米 – 无家具 – 超豪华装修，近期翻新 – 可立即入住",
+   "3间卧室 + 客厅和过厅 + 2个卫生间 + 厨房 + 2个阳台",
+   "全新高档铝合金门窗及阳台门",
+   "客厅和过厅为天然大理石地面，主卧为人字拼木地板",
+   "高档土耳其防盗门（三把锁）",
+   "靠近Fathalla大卖场、银行区、诊所区、英国学校和Future学校"
+  ]
+ },
+ "images": [
+  "images/rh1p2_01.jpg",
+  "images/rh1p2_02.jpg",
+  "images/rh1p2_03.jpg",
+  "images/rh1p2_04.jpg",
+  "images/rh1p2_05.jpg",
+  "images/rh1p2_06.jpg",
+  "images/rh1p2_07.jpg",
+  "images/rh1p2_08.jpg",
+  "images/rh1p2_09.jpg",
+  "images/rh1p2_10.jpg"
+ ]
+},
+{
+ "g": "القاهرة",
+ "a": "القاهرة الجديدة",
+ "sub": "الرحاب",
+ "source": "owner",
+ "rev": 1,
+ "avail": false,
+ "type": "apartment",
+ "deal": "rent",
+ "price": "40000",
+ "rooms": 3,
+ "baths": 2,
+ "size": 131,
+ "phone": "01066409",
+ "title": {
+  "ar": "شقة مفروشة للإيجار 131 م² – الرحاب 2 (المرحلة الثامنة)",
+  "zh": "拉哈卜2期家具公寓出租 131㎡（第八期）"
+ },
+ "loc": {
+  "ar": "الرحاب 2 – المرحلة الثامنة – بوابة 22 أو 23 (بجوار السوق الشرقي والمطاعم والبنوك وجامع عثمان بن عفان)",
+  "zh": "拉哈卜2期 – 第八期 – 22号或23号门（东市场、餐厅、银行和奥斯曼·本·阿凡清真寺旁）"
+ },
+ "floor": {
+  "ar": "دور رابع وليس أخير – بأسانسير",
+  "zh": "四楼（非顶层）– 有电梯"
+ },
+ "note": {
+  "ar": "40,000 عقد سنوي – 45,000 مدد قصيرة؛ مؤجرة حالياً؛ من المالك مباشرة",
+  "zh": "年合同月租40,000，短租45,000；目前已出租；房东直租"
+ },
+ "features": {
+  "ar": [
+   "131 م² – 3 غرف وحمامين",
+   "مفروشة ومكيفة بالكامل وبها شاشات تلفزيون في كل غرف النوم",
+   "فيو وايد جاردن"
+  ],
+  "zh": [
+   "131平方米 – 3间卧室和2个卫生间",
+   "带家具、全屋空调，每间卧室配电视",
+   "开阔花园景观"
+  ]
+ },
+ "images": [
+  "images/rh2p8_01.jpg",
+  "images/rh2p8_02.jpg",
+  "images/rh2p8_03.jpg",
+  "images/rh2p8_04.jpg",
+  "images/rh2p8_05.jpg",
+  "images/rh2p8_06.jpg",
+  "images/rh2p8_07.jpg",
+  "images/rh2p8_08.jpg",
+  "images/rh2p8_09.jpg"
+ ]
+},
+{
+ "g": "القاهرة",
+ "a": "القاهرة الجديدة",
+ "sub": "الرحاب",
+ "source": "owner",
+ "rev": 1,
+ "avail": false,
+ "type": "apartment",
+ "deal": "rent",
+ "price": "30000",
+ "rooms": 2,
+ "baths": 1,
+ "phone": "01200277",
+ "title": {
+  "ar": "شقة للإيجار – الرحاب (مجموعة 121 – عمارة 50 – شقة 11)",
+  "zh": "拉哈卜公寓出租（121组团 – 50号楼 – 11号公寓）"
+ },
+ "loc": {
+  "ar": "الرحاب – مجموعة 121 – عمارة 50 – شقة 11 – قريبة من السوق الشرقي (بين بوابة 23 و24)",
+  "zh": "拉哈卜 – 121组团 – 50号楼 – 11号公寓 – 靠近东市场（23号门与24号门之间）"
+ },
+ "floor": {
+  "ar": "أول بلكونة بعد الأرضي – بأسانسير",
+  "zh": "地上一层之上（首个带阳台楼层）– 有电梯"
+ },
+ "commission": {
+  "ar": "العمولة على المستأجر",
+  "zh": "佣金由租客支付"
+ },
+ "note": {
+  "ar": "المطلوب 30 ألف؛ متأجرة لمدة 6 شهور (من 10 ديسمبر) وتتاح مجدداً في 10 يونيو؛ رقم المالك",
+  "zh": "要价30,000；已出租6个月（自12月10日起），6月10日起再次可租；房东直租"
+ },
+ "features": {
+  "ar": [
+   "غرفتان وحمام",
+   "مكيفة بالكامل",
+   "قريبة من السوق الشرقي (بين بوابة 23 و24)"
+  ],
+  "zh": [
+   "2间卧室和1个卫生间",
+   "全屋空调",
+   "靠近东市场（23号门与24号门之间）"
+  ]
+ },
+ "images": [
+  "images/rh121b50_01.jpg",
+  "images/rh121b50_02.jpg",
+  "images/rh121b50_03.jpg",
+  "images/rh121b50_04.jpg",
+  "images/rh121b50_05.jpg",
+  "images/rh121b50_06.jpg",
+  "images/rh121b50_07.jpg",
+  "images/rh121b50_08.jpg",
+  "images/rh121b50_09.jpg",
+  "images/rh121b50_10.jpg"
+ ]
+},
+{
+ "deal": "rent",
+ "avail": true,
+ "price": "500000",
+ "size": 3500,
+ "phone": "01080077",
+ "source": "broker",
+ "type": "factory",
+ "z": "مدينة العاشر من رمضان",
+ "rev": 1,
+ "title": {
+  "ar": "منشأة صناعية 3500 م² للإيجار – العاشر من رمضان (منطقة A5)",
+  "zh": "3,500平方米工业设施出租 – 斋月十日城（A5区）"
+ },
+ "loc": {
+  "ar": "العاشر من رمضان – منطقة A5",
+  "zh": "斋月十日城 – A5区"
+ },
+ "note": {
+  "ar": "القيمة المطلوبة 500 ألف؛ من بروكر",
+  "zh": "要价500,000埃及镑；中介房源"
+ },
+ "features": {
+  "ar": [
+   "المساحة الإجمالية 3500 م² (الصافي 2200 م²)",
+   "نشاط هندسي – رخصة وسجل قديم",
+   "كهرباء نصف ميجا"
+  ],
+  "zh": [
+   "总面积3,500平方米（净面积2,200平方米）",
+   "工程类业务 – 老执照和老登记",
+   "电力半兆瓦"
+  ]
+ },
+ "images": [
+  "images/f10_a5_01.jpg",
+  "images/f10_a5_02.jpg",
+  "images/f10_a5_03.jpg",
+  "images/f10_a5_04.jpg",
+  "images/f10_a5_05.jpg",
+  "images/f10_a5_06.jpg"
  ]
 }
 ];
