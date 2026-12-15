@@ -468,10 +468,17 @@ body.introing .brand-logo{opacity:0}
 
 /* ====== قائمة الموبايل القابلة للفتح والإغلاق ====== */
 .menu-btn{display:none}
+.lang-out{display:none}
 @media (max-width:700px){
   .top{flex-wrap:wrap;gap:10px;padding:14px 5vw}
   .menu-btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 11px}
   .actions{display:none;width:100%;flex-direction:column;align-items:stretch;gap:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15)}
   .actions.open{display:flex}
+  .lang-out{display:inline-flex;align-items:center;justify-content:center;margin-inline-start:auto;padding:8px 14px}
+  #langToggle{display:none}
   .actions .btn{width:100%;text-align:center}
 }
+
+/* شارة إعلانات رحمة */
+.rbadge{position:absolute;inset-block-start:48px;inset-inline-start:12px;font-size:.78rem;font-weight:800;padding:4px 12px;border-radius:999px;background:#FFC928;color:#3B2A00;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:2}
+.rbadge.gr{inset-block-start:58px;inset-inline-start:16px}

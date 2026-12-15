@@ -252,8 +252,8 @@ function markSeedDeleted(l) {
 /* مرة واحدة: محافظات جديدة (الشرقية...) */
 (function newGovsPatch() {
   try {
-    if (!window.NEWGOVS || localStorage.getItem('patch_newgovs1')) return;
-    localStorage.setItem('patch_newgovs1', '1');
+    if (!window.NEWGOVS || localStorage.getItem('patch_newgovs2')) return;
+    localStorage.setItem('patch_newgovs2', '1');
     NEWGOVS.forEach(ng => {
       if (data.governorates.some(x => x.name.ar === ng.ar)) return;
       data.governorates.push({ id: uid(), name: { ar: ng.ar, zh: ng.zh }, areas: ng.areas.map(([ar, zh]) => ({ id: uid(), name: { ar, zh }, children: [] })) });
@@ -441,7 +441,7 @@ function render(push = true) {
   document.title = lang === 'ar' ? 'عقارات القاهرة والجيزة' : '开罗与吉萨房产';
   document.body.classList.toggle('editing', state.editing);
   $('brand').innerHTML = '<img class="brand-logo" src="logo-header.png" alt="华夏 Huá Xià"><span class="bname">' + t().brand + '<span>.</span></span>';
-  $('langToggle').textContent = t().langBtn;
+  $('langToggle').textContent = t().langBtn; $('langToggle2').textContent = t().langBtn;
   $('editToggle').setAttribute('aria-pressed', state.editing);
   $('editToggle').textContent = state.editing ? t().endEdit : t().edit;
   grid.innerHTML = ''; grid.className = 'grid';
@@ -684,6 +684,7 @@ function listBar(total) {
   });
   bar.append(lab, chips); return bar;
 }
+const isRahma = l => !!(l.owner && (l.owner.ar === 'رحمة' || l.owner.zh === 'Rahma')); // إعلانات رحمة تتميز بشارة صفراء
 const srcLabel = l => l.source === 'owner' ? t().srcOwner : l.source === 'broker' ? t().srcBroker : t().srcNone;
 function srcSelect(l) {
   const sel = document.createElement('select'); sel.className = 'srcsel'; sel.title = t().srcL; sel.setAttribute('aria-label', t().srcL);
@@ -701,6 +702,7 @@ function listingCard(l) {
     <div class="cover">${imgs[0] ? `<img src="${esc(S(imgs[0]))}" alt="" loading="lazy">` : `<div class="noimg">${IC.home}</div>`}
       <span class="badge ${okAvail(l) ? 'ok' : 'no'}">${esc(availText(l))}</span>
       <span class="srcb ${esc(l.source || 'none')}">${esc(srcLabel(l))}</span>
+      ${isRahma(l) ? `<span class="rbadge">${esc(L(l.owner))}</span>` : ''}
       ${imgs.length > 1 ? `<span class="pcount">${IC.cam}${imgs.length}</span>` : ''}</div>
     <div class="lbody">
       <h3>${esc(L(l.title))}</h3>
@@ -872,7 +874,7 @@ function stepDetail(l, gov, area, sub) {
   if (!imgs.length) gal.innerHTML = `<div class="noimg big">${IC.home}<span>${esc(t().noPhoto)}</span></div>`;
   else {
     gal.innerHTML = imgs.map((s, i) => `<div class="slide${i ? '' : ' on'}"><div class="bg"></div><img src="${esc(S(s))}" alt="" ${i ? 'loading="lazy"' : ''}></div>`).join('')
-      + `<span class="badge ${okAvail(l) ? 'ok' : 'no'} gbadge">${esc(availText(l))}</span><span class="srcb gsrc ${esc(l.source || 'none')}">${esc(srcLabel(l))}</span><span class="count"></span>`
+      + `<span class="badge ${okAvail(l) ? 'ok' : 'no'} gbadge">${esc(availText(l))}</span><span class="srcb gsrc ${esc(l.source || 'none')}">${esc(srcLabel(l))}</span>${isRahma(l) ? `<span class="rbadge gr">${esc(L(l.owner))}</span>` : ''}<span class="count"></span>`
       + (imgs.length > 1 ? `<button class="nav prev" aria-label="${esc(t().prevPhoto)}">${prevI}</button><button class="nav next" aria-label="${esc(t().nextPhoto)}">${nextI}</button>` : '');
     gal.querySelectorAll('.slide .bg').forEach((b, i) => b.style.backgroundImage = `url("${S(imgs[i])}")`);
   }
@@ -1110,6 +1112,7 @@ $('backBtn').onclick = goBack;
 $('infoBtn').onclick = () => reset({ info: true });
 $('reqBtn').onclick = () => reset({ req: true });
 $('editToggle').onclick = async () => { if (!state.editing && !(await requireAuth())) return; state.editing = !state.editing; render(); };
+$('langToggle2').onclick = () => $('langToggle').click();
 $('langToggle').onclick = () => {
   lang = lang === 'ar' ? 'zh' : 'ar';
   try { localStorage.setItem('lang', lang); } catch (e) {}
